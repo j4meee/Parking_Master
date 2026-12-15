@@ -270,11 +270,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
   target: {fileID: 0}
-  distance: 7
-  height: 3.5
+  distance: 8
+  elevationAngle: 22
+  mouseSensitivity: 0.045
+  elevationLimits: {x: 5, y: 80}
   lookHeight: 0.9
-  positionSmoothTime: 0.2
-  rotationSharpness: 8
 --- !u!1001 &396573121
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -364,15 +364,14 @@ MonoBehaviour:
   rearLeftVisual: {fileID: 0}
   rearRightVisual: {fileID: 0}
   motorTorquePerFrontWheel: 400
-  maxSteerAngle: 35
-  steerResponse: 90
+  maxSteerAngle: 37
+  steerResponse: 105
   maxSpeedKmh: 25
   brakeTorque: 2000
   centerOfMassOffset: {x: 0, y: -0.35, z: 0}
   frontWheelLocalPosition: {x: 0.85, y: 0.34, z: 1.2}
   rearWheelLocalPosition: {x: 0.85, y: 0.34, z: -0.83}
   wheelRadius: 0.34
-  prototypeCarPaint: {fileID: 2100000, guid: d334a1100de6465e8654436f52f90f44, type: 2}
 --- !u!54 &396573124
 Rigidbody:
   m_ObjectHideFlags: 0

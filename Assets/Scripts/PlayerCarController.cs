@@ -22,21 +22,25 @@ public class PlayerCarController : MonoBehaviour
 
     [Header("Driving")]
     [SerializeField, Min(0f)] private float motorTorquePerFrontWheel = 400f;
-    [SerializeField, Min(0f)] private float maxSteerAngle = 35f;
-    [SerializeField, Min(0f)] private float steerResponse = 90f;
+    [SerializeField, Min(0f)] private float maxSteerAngle = 37f;
+    [SerializeField, Min(0f)] private float steerResponse = 105f;
     [SerializeField, Min(0f)] private float maxSpeedKmh = 25f;
     [SerializeField, Min(0f)] private float brakeTorque = 2000f;
     [SerializeField] private Vector3 centerOfMassOffset = new Vector3(0f, -0.35f, 0f);
     [SerializeField] private Vector3 frontWheelLocalPosition = new Vector3(0.85f, 0.34f, 1.2f);
     [SerializeField] private Vector3 rearWheelLocalPosition = new Vector3(0.85f, 0.34f, -0.83f);
     [SerializeField, Min(0.05f)] private float wheelRadius = 0.34f;
-    [SerializeField] private Material prototypeCarPaint;
 
     private Rigidbody carBody;
     private float throttleInput;
     private float steeringInput;
     private bool brakeInput;
     private float currentSteerAngle;
+    private bool cursorCaptured;
+    private Transform[] frontLeftVisuals;
+    private Transform[] frontRightVisuals;
+    private Transform[] rearLeftVisuals;
+    private Transform[] rearRightVisuals;
 
     private void Awake()
     {
@@ -58,29 +62,21 @@ public class PlayerCarController : MonoBehaviour
         foreach (MeshCollider meshCollider in GetComponentsInChildren<MeshCollider>(true))
             meshCollider.enabled = false;
 
-        ApplyPrototypePaint();
-
         if (frontLeft == null && frontRight == null && rearLeft == null && rearRight == null)
             CreateDefaultWheelColliders();
-    }
 
-    private void ApplyPrototypePaint()
-    {
-        // The imported car pack uses built-in pipeline materials; use a URP material
-        // so the prototype car stays visible in this project's render pipeline.
-        Material paint = prototypeCarPaint != null
-            ? prototypeCarPaint
-            : Resources.Load<Material>("Prototype_CarBlue");
-        if (paint == null)
-            return;
-
-        foreach (Renderer carRenderer in GetComponentsInChildren<Renderer>(true))
-        {
-            Material[] materials = carRenderer.sharedMaterials;
-            for (int i = 0; i < materials.Length; i++)
-                materials[i] = paint;
-            carRenderer.sharedMaterials = materials;
-        }
+        frontLeftVisuals = frontLeftVisual != null
+            ? new[] { frontLeftVisual }
+            : FindWheelVisuals(leftSide: true, frontAxle: true);
+        frontRightVisuals = frontRightVisual != null
+            ? new[] { frontRightVisual }
+            : FindWheelVisuals(leftSide: false, frontAxle: true);
+        rearLeftVisuals = rearLeftVisual != null
+            ? new[] { rearLeftVisual }
+            : FindWheelVisuals(leftSide: true, frontAxle: false);
+        rearRightVisuals = rearRightVisual != null
+            ? new[] { rearRightVisual }
+            : FindWheelVisuals(leftSide: false, frontAxle: false);
     }
 
     private void CreateDefaultWheelColliders()
@@ -113,6 +109,8 @@ public class PlayerCarController : MonoBehaviour
 
     private void Update()
     {
+        KeepCursorHidden();
+
         // Read keyboard input here; apply WheelCollider physics in FixedUpdate.
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null)
@@ -132,6 +130,31 @@ public class PlayerCarController : MonoBehaviour
         if (keyboard.dKey.isPressed) steeringInput += 1f;
 
         brakeInput = keyboard.spaceKey.isPressed;
+    }
+
+    private void KeepCursorHidden()
+    {
+        if (Cursor.lockState != CursorLockMode.Locked)
+            Cursor.lockState = CursorLockMode.Locked;
+        if (Cursor.visible)
+            Cursor.visible = false;
+        cursorCaptured = true;
+    }
+
+    private void OnApplicationFocus(bool hasFocus)
+    {
+        if (hasFocus && isActiveAndEnabled)
+            KeepCursorHidden();
+    }
+
+    private void OnDisable()
+    {
+        if (!cursorCaptured)
+            return;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        cursorCaptured = false;
     }
 
     private void FixedUpdate()
@@ -166,10 +189,47 @@ public class PlayerCarController : MonoBehaviour
 
     private void LateUpdate()
     {
-        UpdateWheelVisual(frontLeft, frontLeftVisual);
-        UpdateWheelVisual(frontRight, frontRightVisual);
-        UpdateWheelVisual(rearLeft, rearLeftVisual);
-        UpdateWheelVisual(rearRight, rearRightVisual);
+        UpdateWheelVisuals(frontLeft, frontLeftVisuals);
+        UpdateWheelVisuals(frontRight, frontRightVisuals);
+        UpdateWheelVisuals(rearLeft, rearLeftVisuals);
+        UpdateWheelVisuals(rearRight, rearRightVisuals);
+    }
+
+    private Transform[] FindWheelVisuals(bool leftSide, bool frontAxle)
+    {
+        var matches = new System.Collections.Generic.List<Transform>();
+        foreach (Transform child in GetComponentsInChildren<Transform>(true))
+        {
+            // In the imported car prefab, each wheel's tyre and rim meshes sit under
+            // a brake-hub transform at the wheel center. Syncing that parent turns
+            // the complete wheel assembly together.
+            if (!child.name.StartsWith("brakes", System.StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            Vector3 localPosition = transform.InverseTransformPoint(child.position);
+            bool isFrontWheel = localPosition.z > 0.5f;
+            if (isFrontWheel != frontAxle || Mathf.Abs(localPosition.x) <= 0.5f)
+                continue;
+            if ((localPosition.x < 0f) != leftSide)
+                continue;
+
+            matches.Add(child);
+        }
+
+        return matches.ToArray();
+    }
+
+    private static void UpdateWheelVisuals(WheelCollider wheel, Transform[] visuals)
+    {
+        if (wheel == null || visuals == null)
+            return;
+
+        wheel.GetWorldPose(out Vector3 position, out Quaternion rotation);
+        foreach (Transform visual in visuals)
+        {
+            if (visual != null)
+                visual.SetPositionAndRotation(position, rotation);
+        }
     }
 
     private static void ApplyBrake(WheelCollider wheel, float torque)

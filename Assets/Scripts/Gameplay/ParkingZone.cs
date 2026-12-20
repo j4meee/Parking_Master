@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class ParkingZone : MonoBehaviour
 {
+    public event System.Action OnParkingCompleted;
+    
     private BoxCollider parkingBox;
     private BoxCollider carBox;
 
@@ -189,6 +191,8 @@ public class ParkingZone : MonoBehaviour
                 }
 
                 Debug.Log("PARKING SUCCESSFUL!");
+
+                OnParkingCompleted?.Invoke();
             }
             else
             {

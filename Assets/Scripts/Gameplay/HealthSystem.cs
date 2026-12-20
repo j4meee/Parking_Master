@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class HealthSystem : MonoBehaviour
 {
+    public event System.Action OnLivesDepleted;
     [SerializeField] private int maxLives = 3;
     [SerializeField] private float damageCooldown = 1.5f;
 
@@ -44,6 +45,8 @@ public class HealthSystem : MonoBehaviour
         if (currentLives <= 0)
         {
             Debug.Log("GAME OVER!");
+            
+            OnLivesDepleted?.Invoke();
         }
     }
 

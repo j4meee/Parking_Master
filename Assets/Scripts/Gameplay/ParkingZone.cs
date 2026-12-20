@@ -18,6 +18,8 @@ public class ParkingZone : MonoBehaviour
     private float parkingTimer = 0f;
     private bool parkingCompleted = false;
 
+    [SerializeField] private UIManager uiManager;
+
     private void Awake()
     {
         parkingBox = GetComponent<BoxCollider>();
@@ -68,7 +70,7 @@ public class ParkingZone : MonoBehaviour
 
         if (!isFullyInside)
         {
-            parkingTimer = 0f;
+            ResetParkingProgress();
             return;
         }
 
@@ -161,7 +163,7 @@ public class ParkingZone : MonoBehaviour
             isAligned = false;
             isStopped = false;
 
-            parkingTimer = 0f;
+            ResetParkingProgress();
 
             Debug.Log("Car exited parking zone");
         }
@@ -179,12 +181,44 @@ public class ParkingZone : MonoBehaviour
             {
                 parkingCompleted = true;
 
+                if (uiManager != null)
+                {
+                    uiManager.UpdateParkingProgress(
+                        1f, "PARKING SUCCESSFUL!"
+                    );
+                }
+
                 Debug.Log("PARKING SUCCESSFUL!");
+            }
+            else
+            {
+                float progress = parkingTimer / requiredParkingTime;
+
+                if (uiManager != null)
+                {
+                    uiManager.UpdateParkingProgress(
+                        progress, "HOLD POSITION"
+                    );
+                }
             }
         }
         else
         {
-            parkingTimer = 0f;
+            ResetParkingProgress();
+        }
+    }
+
+    private void ResetParkingProgress()
+    {
+        if (parkingCompleted) return;
+
+        parkingTimer = 0f;
+
+        if (uiManager != null)
+        {
+            uiManager.UpdateParkingProgress(
+                0f, "ALIGN AND STOP"
+            );
         }
     }
 }

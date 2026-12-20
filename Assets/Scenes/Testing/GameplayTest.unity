@@ -188,6 +188,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 100006, guid: 1e079ea5c4787ca438362604af81f5c3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 81028739}
+    - targetCorrespondingSourceObject: {fileID: 100006, guid: 1e079ea5c4787ca438362604af81f5c3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 81028744}
   m_SourcePrefab: {fileID: 100100000, guid: 1e079ea5c4787ca438362604af81f5c3, type: 3}
 --- !u!4 &81028737 stripped
 Transform:
@@ -255,6 +258,21 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 2
+--- !u!114 &81028744
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 81028738}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5f08acb222344644942c033a72fa10c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthSystem
+  maxLives: 3
+  damageCooldown: 1.5
+  uiManager: {fileID: 1842807268}
 --- !u!1 &83960126
 GameObject:
   m_ObjectHideFlags: 0
@@ -1042,6 +1060,17 @@ Transform:
   - {fileID: 575055737}
   m_Father: {fileID: 81028737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1842807268 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2584031604609291545, guid: cb5d4848119514f48935cccda48f5bb2, type: 3}
+  m_PrefabInstance: {fileID: 1158685375}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eb14ba9e1517e741861e86d93ea0ded, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIManager
 --- !u!1001 &1959502741
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1119,6 +1148,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f8c26dd38452e3498254451b9f90d82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParkingZone
+  maxParkingAngle: 15
+  maxStopSpeed: 0.2
+  requiredParkingTime: 2
+  uiManager: {fileID: 1842807268}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

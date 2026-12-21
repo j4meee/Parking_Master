@@ -118,6 +118,9 @@ public class UIManager : MonoBehaviour
     }
 
     private bool externalStatusOverride;
+    private bool hasExternalTimerUpdate;
+    private bool hasExternalLivesUpdate;
+    private bool wasVehicleInsideBay;
     private ParkingZone parkingZoneInScene;
 
     private float lastTimerSeconds;
@@ -156,9 +159,16 @@ public class UIManager : MonoBehaviour
         if (parkingZoneInScene == null)
             parkingZoneInScene = FindFirstObjectByType<ParkingZone>();
 
-        UpdateTimer(defaultTimerSeconds);
-        UpdateLives(defaultLives, defaultLives);
-        SetDefaultStatus();
+        // Start() may run after HealthSystem.Start() or GameManager.Start(); only apply defaults
+        // for values that have not already been driven externally through the public API.
+        if (!hasExternalTimerUpdate)
+            ApplyDefaultTimer();
+        if (!hasExternalLivesUpdate)
+            ApplyDefaultLives();
+        if (!externalStatusOverride)
+            SetDefaultStatus();
+
+        wasVehicleInsideBay = trackedTargetBay != null && trackedTargetBay.IsVehicleInside;
         UpdateSpeedometer();
     }
 
@@ -188,12 +198,29 @@ public class UIManager : MonoBehaviour
             ResolveSceneReferences();
 
         UpdateSpeedometer();
+        UpdateBayExitStatus();
 
         // Never let the prototype bay prompt fight ParkingZone or any explicit HUD status.
         if (!IsOverlayOpen)
             UpdatePrototypeBayPrompt();
 
         HandleOverlayInput();
+    }
+
+    /// <summary>
+    /// Restores the default objective prompt once the vehicle leaves the target bay without
+    /// completing a park, so the HUD never stays stuck on ParkingZone's "ALIGN AND STOP" text.
+    /// </summary>
+    private void UpdateBayExitStatus()
+    {
+        if (trackedTargetBay == null)
+            return;
+
+        bool inside = trackedTargetBay.IsVehicleInside;
+        if (wasVehicleInsideBay && !inside && !trackedTargetBay.IsCompleted && !IsResultPanelOpen)
+            SetDefaultStatus();
+
+        wasVehicleInsideBay = inside;
     }
 
     private void ResolveSceneReferences()
@@ -300,6 +327,12 @@ public class UIManager : MonoBehaviour
 
     public void UpdateTimer(float remainingSeconds)
     {
+        hasExternalTimerUpdate = true;
+        ApplyTimerValue(remainingSeconds);
+    }
+
+    private void ApplyTimerValue(float remainingSeconds)
+    {
         lastTimerSeconds = Mathf.Max(0f, remainingSeconds);
 
         if (timerText == null)
@@ -315,7 +348,18 @@ public class UIManager : MonoBehaviour
             timerText.color = ParkingPalette.UiTextPrimary;
     }
 
+    private void ApplyDefaultTimer()
+    {
+        ApplyTimerValue(defaultTimerSeconds);
+    }
+
     public void UpdateLives(int currentLives, int maxLives = 3)
+    {
+        hasExternalLivesUpdate = true;
+        ApplyLivesValue(currentLives, maxLives);
+    }
+
+    private void ApplyLivesValue(int currentLives, int maxLives)
     {
         lastMaxLives = Mathf.Max(1, maxLives);
         lastLives = Mathf.Clamp(currentLives, 0, lastMaxLives);
@@ -334,6 +378,11 @@ public class UIManager : MonoBehaviour
 
         if (livesCountText != null)
             livesCountText.text = $"{lastLives}/{lastMaxLives}";
+    }
+
+    private void ApplyDefaultLives()
+    {
+        ApplyLivesValue(defaultLives, defaultLives);
     }
 
     public void UpdateParkingProgress(float normalizedProgress, string statusMessage = null)
@@ -394,13 +443,19 @@ public class UIManager : MonoBehaviour
     /// Shows the Win state: green accent, formatted score, time/lives breakdown, parking tip and
     /// Next Level / Retry / Main Menu buttons.
     /// Optional parameters default to the most recent values reported through UpdateTimer / UpdateLives.
+    /// Next Level is only shown when it can actually advance: an OnNextLevelRequested subscriber exists,
+    /// or NextLevelSceneName is set and available in Build Settings. Pass showNextLevel to force either state.
+    /// On the final level (no next scene and no subscriber) Next Level is hidden and Retry takes focus.
     /// </summary>
-    public void ShowWinPanel(int score, string parkingTip = DefaultWinTip, float timeLeftSeconds = -1f, int livesLeft = -1, int maxLives = -1)
+    public void ShowWinPanel(int score, string parkingTip = DefaultWinTip, float timeLeftSeconds = -1f, int livesLeft = -1, int maxLives = -1, bool? showNextLevel = null)
     {
         if (resultPanel == null)
             return;
 
         ClosePauseMenuWithoutRefresh();
+
+        bool canAdvance = showNextLevel ?? (OnNextLevelRequested != null ||
+            (!string.IsNullOrWhiteSpace(nextLevelSceneName) && Application.CanStreamedLevelBeLoaded(nextLevelSceneName)));
 
         float timeLeft = timeLeftSeconds >= 0f ? timeLeftSeconds : lastTimerSeconds;
         int max = maxLives > 0 ? maxLives : lastMaxLives;
@@ -427,15 +482,24 @@ public class UIManager : MonoBehaviour
         if (resultTipText != null)
             resultTipText.text = string.IsNullOrWhiteSpace(parkingTip) ? DefaultWinTip : parkingTip;
 
-        if (nextLevelButton != null) nextLevelButton.gameObject.SetActive(true);
+        if (nextLevelButton != null) nextLevelButton.gameObject.SetActive(canAdvance);
         if (retryButton != null) retryButton.gameObject.SetActive(true);
         if (mainMenuButton != null) mainMenuButton.gameObject.SetActive(true);
 
-        ApplyButtonPalette(nextLevelButton, ParkingPalette.UiAccentSuccess, DarkLabelColor, false);
-        ApplyButtonPalette(retryButton, ParkingPalette.UiAccentWarning, DarkLabelColor, false);
+        if (canAdvance)
+        {
+            ApplyButtonPalette(nextLevelButton, ParkingPalette.UiAccentSuccess, DarkLabelColor, false);
+            ApplyButtonPalette(retryButton, ParkingPalette.UiAccentWarning, DarkLabelColor, false);
+        }
+        else
+        {
+            // Final level: Next Level is hidden, Retry becomes the primary action and the two
+            // remaining buttons stay centered by the HorizontalLayoutGroup.
+            ApplyButtonPalette(retryButton, ParkingPalette.UiAccentSuccess, DarkLabelColor, false);
+        }
         ApplyButtonPalette(mainMenuButton, NeutralButtonColor, ParkingPalette.UiTextPrimary, true);
 
-        SelectButton(nextLevelButton != null ? nextLevelButton : retryButton);
+        SelectButton(canAdvance && nextLevelButton != null ? nextLevelButton : (retryButton != null ? retryButton : mainMenuButton));
     }
 
     /// <summary>
@@ -522,8 +586,13 @@ public class UIManager : MonoBehaviour
         if (trackedTargetBay != null)
             trackedTargetBay.ResetHighlight();
 
-        UpdateTimer(defaultTimerSeconds);
-        UpdateLives(defaultLives, defaultLives);
+        hasExternalTimerUpdate = false;
+        hasExternalLivesUpdate = false;
+        externalStatusOverride = false;
+        wasVehicleInsideBay = false;
+
+        ApplyDefaultTimer();
+        ApplyDefaultLives();
         SetDefaultStatus();
         TrackParkingProgressWithoutStatus(0f);
         UpdateSpeedometer();

@@ -24,7 +24,6 @@ public class ParkingZone : MonoBehaviour
     private Rigidbody carBody;
     private bool isStopped;
 
-    private const float HoldBeforeConfirmation = 2f;
     [SerializeField] private float requiredParkingTime = 2f;
     private float validParkingTime;
     private bool parkingCompleted = false;
@@ -189,47 +188,39 @@ public class ParkingZone : MonoBehaviour
     {
         if (parkingCompleted) return;
 
-        if (isFullyInside && isAligned && isStopped)
+        if (!isFullyInside || !isAligned || !isStopped)
         {
-            validParkingTime += Time.fixedDeltaTime;
-            float confirmationTime = validParkingTime - HoldBeforeConfirmation;
-            if (confirmationTime < 0f)
+            ResetParkingProgress();
+            return;
+        }
+
+        validParkingTime += Time.fixedDeltaTime;
+
+        if (validParkingTime >= requiredParkingTime)
+        {
+            parkingCompleted = true;
+
+            if (uiManager != null)
             {
-                if (uiManager != null)
-                    uiManager.UpdateParkingProgress(0f, "HOLD POSITION");
-                return;
+                uiManager.UpdateParkingProgress(
+                    1f, "PARKING SUCCESSFUL!"
+                );
             }
 
-            if (confirmationTime >= requiredParkingTime)
-            {
-                parkingCompleted = true;
+            Debug.Log("PARKING SUCCESSFUL!");
 
-                if (uiManager != null)
-                {
-                    uiManager.UpdateParkingProgress(
-                        1f, "PARKING SUCCESSFUL!"
-                    );
-                }
-
-                Debug.Log("PARKING SUCCESSFUL!");
-
-                OnParkingCompleted?.Invoke();
-            }
-            else
-            {
-                float progress = confirmationTime / requiredParkingTime;
-
-                if (uiManager != null)
-                {
-                    uiManager.UpdateParkingProgress(
-                        progress, "CONFIRMING PARKING"
-                    );
-                }
-            }
+            OnParkingCompleted?.Invoke();
         }
         else
         {
-            ResetParkingProgress();
+            float progress = validParkingTime / requiredParkingTime;
+
+            if (uiManager != null)
+            {
+                uiManager.UpdateParkingProgress(
+                    progress, "HOLD POSITION"
+                );
+            }
         }
     }
 

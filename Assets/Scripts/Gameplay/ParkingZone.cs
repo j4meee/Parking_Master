@@ -24,8 +24,9 @@ public class ParkingZone : MonoBehaviour
     private Rigidbody carBody;
     private bool isStopped;
 
+    private const float HoldBeforeConfirmation = 2f;
     [SerializeField] private float requiredParkingTime = 2f;
-    private float parkingTimer = 0f;
+    private float validParkingTime;
     private bool parkingCompleted = false;
 
     [SerializeField] private UIManager uiManager;
@@ -190,9 +191,16 @@ public class ParkingZone : MonoBehaviour
 
         if (isFullyInside && isAligned && isStopped)
         {
-            parkingTimer += Time.fixedDeltaTime;
+            validParkingTime += Time.fixedDeltaTime;
+            float confirmationTime = validParkingTime - HoldBeforeConfirmation;
+            if (confirmationTime < 0f)
+            {
+                if (uiManager != null)
+                    uiManager.UpdateParkingProgress(0f, "HOLD POSITION");
+                return;
+            }
 
-            if (parkingTimer >= requiredParkingTime)
+            if (confirmationTime >= requiredParkingTime)
             {
                 parkingCompleted = true;
 
@@ -209,12 +217,12 @@ public class ParkingZone : MonoBehaviour
             }
             else
             {
-                float progress = parkingTimer / requiredParkingTime;
+                float progress = confirmationTime / requiredParkingTime;
 
                 if (uiManager != null)
                 {
                     uiManager.UpdateParkingProgress(
-                        progress, "HOLD POSITION"
+                        progress, "CONFIRMING PARKING"
                     );
                 }
             }
@@ -229,7 +237,7 @@ public class ParkingZone : MonoBehaviour
     {
         if (parkingCompleted) return;
 
-        parkingTimer = 0f;
+        validParkingTime = 0f;
 
         if (uiManager != null)
         {

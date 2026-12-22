@@ -4,7 +4,8 @@ public class HealthSystem : MonoBehaviour
 {
     public event System.Action OnLivesDepleted;
     [SerializeField] private int maxLives = 3;
-    [SerializeField] private float damageCooldown = 1.5f;
+    [SerializeField] private float damageCooldown = 1f;
+    [SerializeField] private float minimumImpactSpeed = 1f;
 
     [SerializeField] private UIManager uiManager;
 
@@ -22,10 +23,25 @@ public class HealthSystem : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Obstacle"))
+        if (!collision.gameObject.CompareTag("Obstacle"))
+            return;
+
+        if (collision.contactCount == 0)
+            return;
+
+        Vector3 impactDirection = collision.GetContact(0).normal;
+
+        float impactSpeed = Mathf.Abs(
+            Vector3.Dot(collision.relativeVelocity, impactDirection)
+        );
+
+        if (impactSpeed < minimumImpactSpeed)
         {
-            TakeDamage();
+            Debug.Log("Light collision - No damage");
+            return;
         }
+
+        TakeDamage();
     }
 
     private void TakeDamage()

@@ -2,6 +2,13 @@ using UnityEngine;
 
 public class ParkingZone : MonoBehaviour
 {
+    private enum ParkingDirection
+    {
+        Either,
+        Forward,
+        Reverse
+    }
+
     public event System.Action OnParkingCompleted;
     
     private BoxCollider parkingBox;
@@ -10,6 +17,7 @@ public class ParkingZone : MonoBehaviour
     private bool isFullyInside;
 
     [SerializeField] private float maxParkingAngle = 15f;
+    [SerializeField] private ParkingDirection parkingDirection;
     private bool isAligned;
 
     [SerializeField] private float maxStopSpeed = 0.2f;
@@ -142,7 +150,12 @@ public class ParkingZone : MonoBehaviour
 
         float angle = Vector3.Angle(carForward, parkingForward);
 
-        angle = Mathf.Min(angle, 180f - angle);
+        angle = parkingDirection switch
+        {
+            ParkingDirection.Forward => angle,
+            ParkingDirection.Reverse => 180f - angle,
+            _ => Mathf.Min(angle, 180f - angle)
+        };
 
         return angle <= maxParkingAngle;
     }

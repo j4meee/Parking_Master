@@ -1,19 +1,27 @@
+using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 /// <summary>
-/// Gameplay HUD controller matching Parking Master's GDD interface.
-/// Displays live vehicle speed/gear in prototype mode, plus timer, lives,
-/// parking progress bar, and optional win/lose result panels for full integration.
+/// Pure Gameplay HUD and overlay UI controller (Hem Eamsocheat — Environment & UI).
+/// Updates HUD values (level, lives, timer, parking progress, speed/gear), swaps Kenney
+/// Win/Lose icons, toggles visual panels, and exposes C# events for GameManager.
+///
+/// Does NOT build UI in code, load scenes, freeze Time.timeScale, or lock the cursor —
+/// game-state & scene management belong to GameManager/LevelManager.
 /// </summary>
 public class UIManager : MonoBehaviour
 {
+    public const string DefaultWinTip = "Great job! All four corners aligned inside the bay.";
+    public const string DefaultLoseTip = "Slow down before turning and check your mirrors.";
+
     [Header("Top-Left: Level & Lives")]
     [SerializeField] private TMP_Text levelBadgeText;
     [SerializeField] private TMP_Text levelSubtitleText;
-    [SerializeField] private UnityEngine.UI.Image[] lifeIcons;
+    [SerializeField] private Image[] lifeIcons;
     [SerializeField] private TMP_Text livesCountText;
 
     [Header("Top-Center: Countdown Timer")]
@@ -21,38 +29,123 @@ public class UIManager : MonoBehaviour
 
     [Header("Top-Right: Objective & Parking Progress")]
     [SerializeField] private TMP_Text statusText;
-    [SerializeField] private UnityEngine.UI.Slider parkingProgressBar;
-    [SerializeField] private UnityEngine.UI.Image parkingProgressFill;
+    [SerializeField] private Slider parkingProgressBar;
+    [SerializeField] private Image parkingProgressFill;
     [SerializeField] private TMP_Text parkingPercentText;
 
     [Header("Bottom-Right: Speedometer")]
     [SerializeField] private TMP_Text speedValueText;
     [SerializeField] private TMP_Text gearValueText;
 
-    [Header("Result Panel (Optional / Integration Ready)")]
+    [Header("Result Panel")]
     [SerializeField] private GameObject resultPanel;
+    [SerializeField] private Image resultAccentBar;
+    [SerializeField] private Image resultIconImage;
+    [SerializeField] private Sprite winIconSprite;
+    [SerializeField] private Sprite loseIconSprite;
     [SerializeField] private TMP_Text resultTitleText;
     [SerializeField] private TMP_Text resultDetailText;
     [SerializeField] private TMP_Text resultTipText;
-    [SerializeField] private UnityEngine.UI.Button retryButton;
+    [SerializeField] private Button nextLevelButton;
+    [SerializeField] private Button retryButton;
+    [SerializeField] private Button mainMenuButton;
 
-    [Header("Prototype Defaults")]
+    [Header("Pause Panel")]
+    [SerializeField] private GameObject pausePanel;
+    [SerializeField] private Button resumeButton;
+    [SerializeField] private Button pauseRestartButton;
+    [SerializeField] private Button pauseMainMenuButton;
+
+    [Header("HUD References & Defaults")]
     [SerializeField] private Rigidbody trackedVehicleBody;
     [SerializeField] private TargetBayHighlight trackedTargetBay;
-    [SerializeField] private bool enableQuickRestartKey = true;
+    [SerializeField, Min(1f)] private float defaultTimerSeconds = 60f;
+    [SerializeField, Min(1)] private int defaultLives = 3;
+    [SerializeField] private string defaultStatusMessage = "PARK IN THE GREEN BAY";
+
+    public event Action OnRetryRequested;
+    public event Action OnNextLevelRequested;
+    public event Action OnMainMenuRequested;
+    public event Action OnResumeRequested;
+
+    public bool IsPaused { get; private set; }
+    public bool IsResultPanelOpen { get; private set; }
+    public bool IsOverlayOpen => IsPaused || IsResultPanelOpen;
+
+    public float CurrentTimerSeconds => lastTimerSeconds;
+    public int CurrentLives => lastLives;
+    public int MaxLives => lastMaxLives;
 
     private bool externalStatusOverride;
+    private bool hasExternalTimerUpdate;
+    private bool hasExternalLivesUpdate;
+    private bool wasVehicleInsideBay;
+    private ParkingZone parkingZoneInScene;
+
+    private float lastTimerSeconds;
+    private int lastLives;
+    private int lastMaxLives = 3;
 
     private void Awake()
     {
-        if (retryButton != null)
-            retryButton.onClick.AddListener(HandleRetryClicked);
+        lastMaxLives = Mathf.Max(1, defaultLives);
+        lastLives = lastMaxLives;
+        lastTimerSeconds = defaultTimerSeconds;
+
+        WireButton(retryButton, HandleRetryClicked);
+        WireButton(nextLevelButton, HandleNextLevelClicked);
+        WireButton(mainMenuButton, HandleMainMenuClicked);
+        WireButton(resumeButton, HandleResumeClicked);
+        WireButton(pauseRestartButton, HandleRetryClicked);
+        WireButton(pauseMainMenuButton, HandleMainMenuClicked);
 
         if (resultPanel != null)
             resultPanel.SetActive(false);
+        if (pausePanel != null)
+            pausePanel.SetActive(false);
     }
 
     private void Start()
+    {
+        ResolveSceneReferences();
+
+        if (parkingZoneInScene == null)
+            parkingZoneInScene = FindFirstObjectByType<ParkingZone>();
+
+        if (!hasExternalTimerUpdate)
+            ApplyTimerValue(defaultTimerSeconds);
+        if (!hasExternalLivesUpdate)
+            ApplyLivesValue(defaultLives, defaultLives);
+        if (!externalStatusOverride)
+            SetDefaultStatus();
+
+        wasVehicleInsideBay = trackedTargetBay != null && trackedTargetBay.IsVehicleInside;
+        UpdateSpeedometer();
+    }
+
+    private void OnDestroy()
+    {
+        if (retryButton != null) retryButton.onClick.RemoveListener(HandleRetryClicked);
+        if (nextLevelButton != null) nextLevelButton.onClick.RemoveListener(HandleNextLevelClicked);
+        if (mainMenuButton != null) mainMenuButton.onClick.RemoveListener(HandleMainMenuClicked);
+        if (resumeButton != null) resumeButton.onClick.RemoveListener(HandleResumeClicked);
+        if (pauseRestartButton != null) pauseRestartButton.onClick.RemoveListener(HandleRetryClicked);
+        if (pauseMainMenuButton != null) pauseMainMenuButton.onClick.RemoveListener(HandleMainMenuClicked);
+    }
+
+    private void Update()
+    {
+        if (trackedVehicleBody == null)
+            ResolveSceneReferences();
+
+        UpdateSpeedometer();
+        UpdateBayExitStatus();
+
+        if (!IsOverlayOpen)
+            UpdatePrototypeBayPrompt();
+    }
+
+    private void ResolveSceneReferences()
     {
         if (trackedVehicleBody == null)
         {
@@ -63,23 +156,18 @@ public class UIManager : MonoBehaviour
 
         if (trackedTargetBay == null)
             trackedTargetBay = FindFirstObjectByType<TargetBayHighlight>();
-
-        UpdateTimer(60f);
-        UpdateLives(3, 3);
-        UpdateParkingProgress(0f, "DRIVE TO THE GREEN PARKING BAY");
     }
 
-    private void Update()
+    private void UpdateBayExitStatus()
     {
-        UpdateSpeedometer();
-        UpdatePrototypeBayPrompt();
+        if (trackedTargetBay == null)
+            return;
 
-        if (enableQuickRestartKey)
-        {
-            Keyboard keyboard = Keyboard.current;
-            if (keyboard != null && keyboard.rKey.wasPressedThisFrame)
-                HandleRetryClicked();
-        }
+        bool inside = trackedTargetBay.IsVehicleInside;
+        if (wasVehicleInsideBay && !inside && !IsResultPanelOpen)
+            SetDefaultStatus();
+
+        wasVehicleInsideBay = inside;
     }
 
     private void UpdateSpeedometer()
@@ -122,50 +210,54 @@ public class UIManager : MonoBehaviour
         }
     }
 
+    private static readonly Color LightBarInk = new Color(0.10f, 0.14f, 0.22f, 1f);
+    private static readonly Color LightBarGreen = new Color(0.09f, 0.65f, 0.30f, 1f);
+    private static readonly Color LightBarBlue = new Color(0.02f, 0.52f, 0.78f, 1f);
+    private static readonly Color LightBarAmber = new Color(0.82f, 0.45f, 0.02f, 1f);
+
     private void UpdatePrototypeBayPrompt()
     {
-        if (externalStatusOverride || trackedTargetBay == null)
+        if (externalStatusOverride || parkingZoneInScene != null || trackedTargetBay == null || statusText == null)
             return;
 
         if (trackedTargetBay.IsVehicleInside)
         {
-            if (statusText != null)
-            {
-                statusText.text = "INSIDE BAY — ALIGN & STOP";
-                statusText.color = ParkingPalette.UiAccentInfo;
-            }
+            statusText.text = "INSIDE BAY — ALIGN & STOP";
+            statusText.color = LightBarBlue;
         }
         else
         {
-            if (statusText != null)
-            {
-                statusText.text = "DRIVE TO THE GREEN PARKING BAY";
-                statusText.color = ParkingPalette.UiTextPrimary;
-            }
+            statusText.text = defaultStatusMessage;
+            statusText.color = LightBarInk;
         }
     }
 
     public void SetLevelInfo(int levelNumber, string challengeName)
     {
         if (levelBadgeText != null)
-            levelBadgeText.text = $"LEVEL {levelNumber:00}";
+            levelBadgeText.text = $"LEVEL {Mathf.Max(0, levelNumber):00}";
         if (levelSubtitleText != null)
-            levelSubtitleText.text = challengeName.ToUpperInvariant();
+            levelSubtitleText.text = (challengeName ?? string.Empty).ToUpperInvariant();
     }
 
     public void UpdateTimer(float remainingSeconds)
     {
+        hasExternalTimerUpdate = true;
+        ApplyTimerValue(remainingSeconds);
+    }
+
+    private void ApplyTimerValue(float remainingSeconds)
+    {
+        lastTimerSeconds = Mathf.Max(0f, remainingSeconds);
+
         if (timerText == null)
             return;
 
-        float clamped = Mathf.Max(0f, remainingSeconds);
-        int mins = Mathf.FloorToInt(clamped / 60f);
-        int secs = Mathf.FloorToInt(clamped % 60f);
-        timerText.text = $"{mins:00}:{secs:00}";
+        timerText.text = FormatTime(lastTimerSeconds);
 
-        if (clamped <= 5f)
+        if (lastTimerSeconds <= 5f)
             timerText.color = ParkingPalette.UiAccentDanger;
-        else if (clamped <= 15f)
+        else if (lastTimerSeconds <= 15f)
             timerText.color = ParkingPalette.UiAccentWarning;
         else
             timerText.color = ParkingPalette.UiTextPrimary;
@@ -173,22 +265,29 @@ public class UIManager : MonoBehaviour
 
     public void UpdateLives(int currentLives, int maxLives = 3)
     {
-        int clamped = Mathf.Clamp(currentLives, 0, Mathf.Max(1, maxLives));
+        hasExternalLivesUpdate = true;
+        ApplyLivesValue(currentLives, maxLives);
+    }
+
+    private void ApplyLivesValue(int currentLives, int maxLives)
+    {
+        lastMaxLives = Mathf.Max(1, maxLives);
+        lastLives = Mathf.Clamp(currentLives, 0, lastMaxLives);
 
         if (lifeIcons != null)
         {
             for (int i = 0; i < lifeIcons.Length; i++)
             {
                 if (lifeIcons[i] == null) continue;
-                bool active = i < clamped;
+                bool active = i < lastLives;
                 lifeIcons[i].color = active
                     ? ParkingPalette.UiAccentDanger
-                    : ParkingPalette.WithAlpha(ParkingPalette.UiTextSecondary, 0.25f);
+                    : ParkingPalette.WithAlpha(ParkingPalette.UiTextSecondary, 0.28f);
             }
         }
 
         if (livesCountText != null)
-            livesCountText.text = $"{clamped}/{maxLives}";
+            livesCountText.text = $"{lastLives}/{lastMaxLives}";
     }
 
     public void UpdateParkingProgress(float normalizedProgress, string statusMessage = null)
@@ -206,48 +305,169 @@ public class UIManager : MonoBehaviour
 
         if (!string.IsNullOrEmpty(statusMessage) && statusText != null)
         {
-            externalStatusOverride = normalizedProgress > 0f;
+            externalStatusOverride = true;
             statusText.text = statusMessage;
+            statusText.color = t >= 0.995f
+                ? LightBarGreen
+                : (t > 0.0001f ? LightBarBlue : LightBarAmber);
         }
     }
 
-    public void ShowWinPanel(int score, string parkingTip = "Great control! Always check all four corners before stopping.")
+    public void ShowWinPanel(int score, string parkingTip = DefaultWinTip, bool showNextLevel = true)
     {
-        if (resultPanel == null) return;
+        if (resultPanel == null)
+            return;
+
+        HidePauseMenu();
+        IsResultPanelOpen = true;
         resultPanel.SetActive(true);
+
+        if (resultAccentBar != null)
+            resultAccentBar.color = ParkingPalette.UiAccentSuccess;
+
+        if (resultIconImage != null && winIconSprite != null)
+        {
+            resultIconImage.sprite = winIconSprite;
+            resultIconImage.color = Color.white;
+        }
 
         if (resultTitleText != null)
         {
             resultTitleText.text = "LEVEL COMPLETE";
             resultTitleText.color = ParkingPalette.UiAccentSuccess;
         }
+
         if (resultDetailText != null)
-            resultDetailText.text = $"SCORE  {score}";
+            resultDetailText.text = $"SCORE  {score:N0}";
+
         if (resultTipText != null)
-            resultTipText.text = parkingTip;
+            resultTipText.text = string.IsNullOrWhiteSpace(parkingTip) ? DefaultWinTip : parkingTip;
+
+        if (nextLevelButton != null) nextLevelButton.gameObject.SetActive(showNextLevel);
+        if (retryButton != null) retryButton.gameObject.SetActive(true);
+        if (mainMenuButton != null) mainMenuButton.gameObject.SetActive(true);
+
+        SelectButton(showNextLevel && nextLevelButton != null ? nextLevelButton : retryButton);
     }
 
-    public void ShowLosePanel(string reason, string parkingTip = "Tip: Slow down before turning and make small steering corrections.")
+    public void ShowLosePanel(string reason, string parkingTip = DefaultLoseTip)
     {
-        if (resultPanel == null) return;
+        if (resultPanel == null)
+            return;
+
+        HidePauseMenu();
+        IsResultPanelOpen = true;
         resultPanel.SetActive(true);
+
+        if (resultAccentBar != null)
+            resultAccentBar.color = ParkingPalette.UiAccentDanger;
+
+        if (resultIconImage != null && loseIconSprite != null)
+        {
+            resultIconImage.sprite = loseIconSprite;
+            resultIconImage.color = Color.white;
+        }
 
         if (resultTitleText != null)
         {
             resultTitleText.text = "GAME OVER";
             resultTitleText.color = ParkingPalette.UiAccentDanger;
         }
+
         if (resultDetailText != null)
-            resultDetailText.text = reason;
+            resultDetailText.text = string.IsNullOrWhiteSpace(reason) ? "OUT OF LIVES" : reason.Trim();
+
         if (resultTipText != null)
-            resultTipText.text = parkingTip;
+            resultTipText.text = string.IsNullOrWhiteSpace(parkingTip) ? DefaultLoseTip : parkingTip;
+
+        if (nextLevelButton != null) nextLevelButton.gameObject.SetActive(false);
+        if (retryButton != null) retryButton.gameObject.SetActive(true);
+        if (mainMenuButton != null) mainMenuButton.gameObject.SetActive(true);
+
+        SelectButton(retryButton);
     }
 
-    private void HandleRetryClicked()
+    public void HideResultPanel()
     {
-        Time.timeScale = 1f;
-        Scene active = SceneManager.GetActiveScene();
-        if (active.IsValid())
-            SceneManager.LoadScene(active.buildIndex >= 0 ? active.name : active.name);
+        IsResultPanelOpen = false;
+        if (resultPanel != null)
+            resultPanel.SetActive(false);
+    }
+
+    public void ShowPauseMenu()
+    {
+        if (IsResultPanelOpen)
+            return;
+
+        IsPaused = true;
+        if (pausePanel != null)
+            pausePanel.SetActive(true);
+        SelectButton(resumeButton);
+    }
+
+    public void HidePauseMenu()
+    {
+        IsPaused = false;
+        if (pausePanel != null)
+            pausePanel.SetActive(false);
+    }
+
+    public void ResetHUD()
+    {
+        HidePauseMenu();
+        HideResultPanel();
+
+        hasExternalTimerUpdate = false;
+        hasExternalLivesUpdate = false;
+        externalStatusOverride = false;
+        wasVehicleInsideBay = false;
+
+        ApplyTimerValue(defaultTimerSeconds);
+        ApplyLivesValue(defaultLives, defaultLives);
+        SetDefaultStatus();
+
+        if (parkingProgressBar != null) parkingProgressBar.value = 0f;
+        if (parkingProgressFill != null) parkingProgressFill.color = ParkingPalette.UiAccentInfo;
+        if (parkingPercentText != null) parkingPercentText.text = "0%";
+
+        UpdateSpeedometer();
+    }
+
+    private void SetDefaultStatus()
+    {
+        externalStatusOverride = false;
+        if (statusText != null)
+        {
+            statusText.text = defaultStatusMessage;
+            statusText.color = LightBarInk;
+        }
+    }
+
+    private static void SelectButton(Button button)
+    {
+        if (button == null || EventSystem.current == null)
+            return;
+
+        EventSystem.current.SetSelectedGameObject(null);
+        EventSystem.current.SetSelectedGameObject(button.gameObject);
+    }
+
+    private static void WireButton(Button button, UnityEngine.Events.UnityAction callback)
+    {
+        if (button != null)
+            button.onClick.AddListener(callback);
+    }
+
+    private void HandleResumeClicked() => OnResumeRequested?.Invoke();
+    private void HandleRetryClicked() => OnRetryRequested?.Invoke();
+    private void HandleNextLevelClicked() => OnNextLevelRequested?.Invoke();
+    private void HandleMainMenuClicked() => OnMainMenuRequested?.Invoke();
+
+    private static string FormatTime(float seconds)
+    {
+        float clamped = Mathf.Max(0f, seconds);
+        int mins = Mathf.FloorToInt(clamped / 60f);
+        int secs = Mathf.FloorToInt(clamped % 60f);
+        return $"{mins:00}:{secs:00}";
     }
 }

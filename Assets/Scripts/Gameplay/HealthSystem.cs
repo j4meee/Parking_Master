@@ -23,6 +23,12 @@ public class HealthSystem : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        if (collision.collider.CompareTag("DamageOnContact"))
+        {
+            TakeDamage();
+            return;
+        }
+
         if (!collision.gameObject.CompareTag("Obstacle"))
             return;
 

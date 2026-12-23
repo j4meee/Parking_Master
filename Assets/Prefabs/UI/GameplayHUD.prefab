@@ -466,7 +466,7 @@ GameObject:
   - component: {fileID: 7961150976397147001}
   - component: {fileID: 9178676089849615374}
   m_Layer: 0
-  m_Name: LifeStar_3
+  m_Name: LifeHeart_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -519,7 +519,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6fd8c73d4a7226a438e05bc0e34e7580, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bd20724b803e4ea0892723474b0ced04, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -2762,7 +2762,7 @@ GameObject:
   - component: {fileID: 3644577214203435397}
   - component: {fileID: 3832851679940714635}
   m_Layer: 0
-  m_Name: LifeStar_1
+  m_Name: LifeHeart_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2815,7 +2815,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6fd8c73d4a7226a438e05bc0e34e7580, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bd20724b803e4ea0892723474b0ced04, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -2837,7 +2837,7 @@ GameObject:
   - component: {fileID: 4683196982854021316}
   - component: {fileID: 1107454384825965773}
   m_Layer: 0
-  m_Name: LifeStar_2
+  m_Name: LifeHeart_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2890,7 +2890,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6fd8c73d4a7226a438e05bc0e34e7580, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bd20724b803e4ea0892723474b0ced04, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

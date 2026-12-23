@@ -527,6 +527,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1639230137220038057, guid: 88920455b187fc043bc8ae953aee5fa2, type: 3}
+      propertyPath: m_TagString
+      value: DamageOnContact
+      objectReference: {fileID: 0}
+    - target: {fileID: 1639230137220038057, guid: 88920455b187fc043bc8ae953aee5fa2, type: 3}
       propertyPath: m_Name
       value: TrafficCone (9)
       objectReference: {fileID: 0}
@@ -1039,6 +1043,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1639230137220038057, guid: 88920455b187fc043bc8ae953aee5fa2, type: 3}
+      propertyPath: m_TagString
+      value: DamageOnContact
+      objectReference: {fileID: 0}
+    - target: {fileID: 1639230137220038057, guid: 88920455b187fc043bc8ae953aee5fa2, type: 3}
       propertyPath: m_Name
       value: TrafficCone
       objectReference: {fileID: 0}
@@ -1095,6 +1103,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1639230137220038057, guid: 88920455b187fc043bc8ae953aee5fa2, type: 3}
+      propertyPath: m_TagString
+      value: DamageOnContact
+      objectReference: {fileID: 0}
     - target: {fileID: 1639230137220038057, guid: 88920455b187fc043bc8ae953aee5fa2, type: 3}
       propertyPath: m_Name
       value: TrafficCone (7)
@@ -1184,6 +1196,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1639230137220038057, guid: 88920455b187fc043bc8ae953aee5fa2, type: 3}
+      propertyPath: m_TagString
+      value: DamageOnContact
+      objectReference: {fileID: 0}
+    - target: {fileID: 1639230137220038057, guid: 88920455b187fc043bc8ae953aee5fa2, type: 3}
       propertyPath: m_Name
       value: TrafficCone (5)
       objectReference: {fileID: 0}
@@ -1241,6 +1257,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1639230137220038057, guid: 88920455b187fc043bc8ae953aee5fa2, type: 3}
+      propertyPath: m_TagString
+      value: DamageOnContact
+      objectReference: {fileID: 0}
+    - target: {fileID: 1639230137220038057, guid: 88920455b187fc043bc8ae953aee5fa2, type: 3}
       propertyPath: m_Name
       value: TrafficCone (4)
       objectReference: {fileID: 0}
@@ -1297,6 +1317,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1639230137220038057, guid: 88920455b187fc043bc8ae953aee5fa2, type: 3}
+      propertyPath: m_TagString
+      value: DamageOnContact
+      objectReference: {fileID: 0}
     - target: {fileID: 1639230137220038057, guid: 88920455b187fc043bc8ae953aee5fa2, type: 3}
       propertyPath: m_Name
       value: TrafficCone (3)
@@ -1500,6 +1524,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1639230137220038057, guid: 88920455b187fc043bc8ae953aee5fa2, type: 3}
+      propertyPath: m_TagString
+      value: DamageOnContact
+      objectReference: {fileID: 0}
+    - target: {fileID: 1639230137220038057, guid: 88920455b187fc043bc8ae953aee5fa2, type: 3}
       propertyPath: m_Name
       value: TrafficCone (10)
       objectReference: {fileID: 0}
@@ -1556,6 +1584,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1639230137220038057, guid: 88920455b187fc043bc8ae953aee5fa2, type: 3}
+      propertyPath: m_TagString
+      value: DamageOnContact
+      objectReference: {fileID: 0}
     - target: {fileID: 1639230137220038057, guid: 88920455b187fc043bc8ae953aee5fa2, type: 3}
       propertyPath: m_Name
       value: TrafficCone (6)
@@ -1742,6 +1774,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1639230137220038057, guid: 88920455b187fc043bc8ae953aee5fa2, type: 3}
+      propertyPath: m_TagString
+      value: DamageOnContact
+      objectReference: {fileID: 0}
+    - target: {fileID: 1639230137220038057, guid: 88920455b187fc043bc8ae953aee5fa2, type: 3}
       propertyPath: m_Name
       value: TrafficCone (1)
       objectReference: {fileID: 0}
@@ -1856,6 +1892,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1639230137220038057, guid: 88920455b187fc043bc8ae953aee5fa2, type: 3}
+      propertyPath: m_TagString
+      value: DamageOnContact
+      objectReference: {fileID: 0}
+    - target: {fileID: 1639230137220038057, guid: 88920455b187fc043bc8ae953aee5fa2, type: 3}
       propertyPath: m_Name
       value: TrafficCone (8)
       objectReference: {fileID: 0}
@@ -1912,6 +1952,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1639230137220038057, guid: 88920455b187fc043bc8ae953aee5fa2, type: 3}
+      propertyPath: m_TagString
+      value: DamageOnContact
+      objectReference: {fileID: 0}
     - target: {fileID: 1639230137220038057, guid: 88920455b187fc043bc8ae953aee5fa2, type: 3}
       propertyPath: m_Name
       value: TrafficCone (2)

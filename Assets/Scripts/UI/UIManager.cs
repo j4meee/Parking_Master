@@ -16,6 +16,7 @@ using UnityEngine.UI;
 public class UIManager : MonoBehaviour
 {
     public const string DefaultWinTip = "Great job! All four corners aligned inside the bay.";
+    public const string DefaultFinalWinTip = "You mastered every parking challenge! Replay anytime to beat your score.";
     public const string DefaultLoseTip = "Slow down before turning and check your mirrors.";
 
     [Header("Top-Left: Level & Lives")]
@@ -333,7 +334,10 @@ public class UIManager : MonoBehaviour
 
         if (resultTitleText != null)
         {
-            resultTitleText.text = "LEVEL COMPLETE";
+            resultTitleText.fontSize = showNextLevel ? 30f : 28f;
+            resultTitleText.text = showNextLevel
+                ? "LEVEL COMPLETE"
+                : "CONGRATULATIONS!\n<size=18>YOU COMPLETED PARKING MASTER</size>";
             resultTitleText.color = ParkingPalette.UiAccentSuccess;
         }
 
@@ -341,7 +345,12 @@ public class UIManager : MonoBehaviour
             resultDetailText.text = $"SCORE  {score:N0}";
 
         if (resultTipText != null)
-            resultTipText.text = string.IsNullOrWhiteSpace(parkingTip) ? DefaultWinTip : parkingTip;
+        {
+            string fallbackTip = showNextLevel ? DefaultWinTip : DefaultFinalWinTip;
+            resultTipText.text = string.IsNullOrWhiteSpace(parkingTip) || (!showNextLevel && parkingTip == DefaultWinTip)
+                ? fallbackTip
+                : parkingTip;
+        }
 
         if (nextLevelButton != null) nextLevelButton.gameObject.SetActive(showNextLevel);
         if (retryButton != null) retryButton.gameObject.SetActive(true);
@@ -370,6 +379,7 @@ public class UIManager : MonoBehaviour
 
         if (resultTitleText != null)
         {
+            resultTitleText.fontSize = 30f;
             resultTitleText.text = "GAME OVER";
             resultTitleText.color = ParkingPalette.UiAccentDanger;
         }

@@ -1149,7 +1149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParkingZone
   maxParkingAngle: 15
-  maxStopSpeed: 0.2
+  maxStopSpeed: 0.02
   requiredParkingTime: 2
   uiManager: {fileID: 1842807268}
 --- !u!1660057539 &9223372036854775807

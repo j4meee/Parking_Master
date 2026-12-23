@@ -20,12 +20,14 @@ public class ParkingZone : MonoBehaviour
     [SerializeField] private ParkingDirection parkingDirection;
     private bool isAligned;
 
-    [SerializeField] private float maxStopSpeed = 0.2f;
+    [SerializeField] private float maxStopSpeed = 0.02f;
+    private const float MaxStoppedAngularSpeed = 0.01f; // radians per second
     private Rigidbody carBody;
     private bool isStopped;
 
     [SerializeField] private float requiredParkingTime = 2f;
-    private float validParkingTime;
+    private const double HoldBeforeConfirmation = 2.0;
+    private double? validSince;
     private bool parkingCompleted = false;
 
     [SerializeField] private UIManager uiManager;
@@ -164,7 +166,8 @@ public class ParkingZone : MonoBehaviour
     {
         float speed = carBody.linearVelocity.magnitude;
 
-        return speed <= maxStopSpeed;
+        return speed <= maxStopSpeed &&
+               carBody.angularVelocity.magnitude <= MaxStoppedAngularSpeed;
     }
 
     private void OnTriggerExit(Collider other)
@@ -194,9 +197,17 @@ public class ParkingZone : MonoBehaviour
             return;
         }
 
-        validParkingTime += Time.fixedDeltaTime;
+        double now = Time.fixedTimeAsDouble;
+        validSince ??= now;
+        double confirmationTime = now - validSince.Value - HoldBeforeConfirmation;
+        if (confirmationTime < 0.0)
+        {
+            if (uiManager != null)
+                uiManager.UpdateParkingProgress(0f, "HOLD POSITION");
+            return;
+        }
 
-        if (validParkingTime >= requiredParkingTime)
+        if (confirmationTime >= requiredParkingTime)
         {
             parkingCompleted = true;
 
@@ -213,12 +224,12 @@ public class ParkingZone : MonoBehaviour
         }
         else
         {
-            float progress = validParkingTime / requiredParkingTime;
+            float progress = (float)(confirmationTime / requiredParkingTime);
 
             if (uiManager != null)
             {
                 uiManager.UpdateParkingProgress(
-                    progress, "HOLD POSITION"
+                    progress, "CONFIRMING PARKING"
                 );
             }
         }
@@ -228,7 +239,7 @@ public class ParkingZone : MonoBehaviour
     {
         if (parkingCompleted) return;
 
-        validParkingTime = 0f;
+        validSince = null;
 
         if (uiManager != null)
         {

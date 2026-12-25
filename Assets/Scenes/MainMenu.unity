@@ -146,7 +146,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3cb220894c524c2448e7b44e770f18f5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
   mainMenu: {fileID: 4979580603453767605}
 --- !u!4 &256355859
@@ -250,13 +250,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 263396688}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.18663937, y: 0.20409177, z: -0.03967142, w: 0.9601763}
-  m_LocalPosition: {x: -10, y: 8.5, z: -14}
+  m_LocalRotation: {x: -0, y: 0.31130087, z: -0, w: 0.9503114}
+  m_LocalPosition: {x: -10.66, y: 4.49, z: -15.48}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 36.275, z: 0}
 --- !u!114 &263396692
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -682,7 +682,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 99ab7a90cd654d14a9800da0217d1138, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

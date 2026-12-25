@@ -2,7 +2,6 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
@@ -185,36 +184,23 @@ public class UIManager : MonoBehaviour
 
         if (gearValueText != null)
         {
-            Keyboard keyboard = Keyboard.current;
-            bool braking = keyboard != null && keyboard.spaceKey.isPressed;
-
-            if (braking && speedKmh > 0.5f)
+            if (forwardSpeedMs > 0.25f)
             {
-                gearValueText.text = "BRAKE";
-                gearValueText.color = ParkingPalette.UiAccentDanger;
-            }
-            else if (forwardSpeedMs > 0.25f)
-            {
-                gearValueText.text = "DRIVE";
+                gearValueText.text = "D";
                 gearValueText.color = ParkingPalette.UiAccentSuccess;
             }
             else if (forwardSpeedMs < -0.25f)
             {
-                gearValueText.text = "REV";
+                gearValueText.text = "R";
                 gearValueText.color = ParkingPalette.UiAccentWarning;
             }
             else
             {
-                gearValueText.text = "PARK";
+                gearValueText.text = "P";
                 gearValueText.color = ParkingPalette.UiAccentInfo;
             }
         }
     }
-
-    private static readonly Color LightBarInk = new Color(0.10f, 0.14f, 0.22f, 1f);
-    private static readonly Color LightBarGreen = new Color(0.09f, 0.65f, 0.30f, 1f);
-    private static readonly Color LightBarBlue = new Color(0.02f, 0.52f, 0.78f, 1f);
-    private static readonly Color LightBarAmber = new Color(0.82f, 0.45f, 0.02f, 1f);
 
     private void UpdatePrototypeBayPrompt()
     {
@@ -224,12 +210,12 @@ public class UIManager : MonoBehaviour
         if (trackedTargetBay.IsVehicleInside)
         {
             statusText.text = "INSIDE BAY — ALIGN & STOP";
-            statusText.color = LightBarBlue;
+            statusText.color = ParkingPalette.UiAccentInfo;
         }
         else
         {
             statusText.text = defaultStatusMessage;
-            statusText.color = LightBarInk;
+            statusText.color = ParkingPalette.UiTextPrimary;
         }
     }
 
@@ -309,8 +295,8 @@ public class UIManager : MonoBehaviour
             externalStatusOverride = true;
             statusText.text = statusMessage;
             statusText.color = t >= 0.995f
-                ? LightBarGreen
-                : (t > 0.0001f ? LightBarBlue : LightBarAmber);
+                ? ParkingPalette.UiAccentSuccess
+                : (t > 0.0001f ? ParkingPalette.UiAccentInfo : ParkingPalette.UiAccentWarning);
         }
     }
 
@@ -334,11 +320,9 @@ public class UIManager : MonoBehaviour
 
         if (resultTitleText != null)
         {
-            resultTitleText.fontSize = showNextLevel ? 30f : 28f;
             resultTitleText.text = showNextLevel
                 ? "LEVEL COMPLETE"
                 : "CONGRATULATIONS!\n<size=18>YOU COMPLETED PARKING MASTER</size>";
-            resultTitleText.color = ParkingPalette.UiAccentSuccess;
         }
 
         if (resultDetailText != null)
@@ -379,9 +363,7 @@ public class UIManager : MonoBehaviour
 
         if (resultTitleText != null)
         {
-            resultTitleText.fontSize = 30f;
             resultTitleText.text = "GAME OVER";
-            resultTitleText.color = ParkingPalette.UiAccentDanger;
         }
 
         if (resultDetailText != null)
@@ -449,7 +431,7 @@ public class UIManager : MonoBehaviour
         if (statusText != null)
         {
             statusText.text = defaultStatusMessage;
-            statusText.color = LightBarInk;
+            statusText.color = ParkingPalette.UiTextPrimary;
         }
     }
 

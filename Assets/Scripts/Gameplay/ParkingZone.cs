@@ -26,7 +26,7 @@ public class ParkingZone : MonoBehaviour
     private bool isStopped;
 
     [SerializeField] private float requiredParkingTime = 2f;
-    private const double HoldBeforeConfirmation = 2.0;
+    private const double HoldBeforeConfirmation = 1.0;
     private double? validSince;
     private bool parkingCompleted = false;
 

@@ -325,10 +325,13 @@ public class UIManager : MonoBehaviour
             parkingProgressBar.value = t;
 
         if (parkingProgressFill != null)
-            parkingProgressFill.color = t >= 0.99f ? ParkingPalette.UiAccentSuccess : ParkingPalette.UiAccentInfo;
+            parkingProgressFill.color = t >= 1f ? ParkingPalette.UiAccentSuccess : ParkingPalette.UiAccentInfo;
 
         if (parkingPercentText != null)
-            parkingPercentText.text = $"{Mathf.RoundToInt(t * 100f)}%";
+        {
+            int percent = t >= 1f ? 100 : Mathf.Min(99, Mathf.RoundToInt(t * 100f));
+            parkingPercentText.text = $"{percent}%";
+        }
 
         bool isHoldingNow = t > 0.0001f ||
             (!string.IsNullOrEmpty(statusMessage) &&
@@ -343,7 +346,7 @@ public class UIManager : MonoBehaviour
         {
             externalStatusOverride = true;
             statusText.text = statusMessage;
-            statusText.color = t >= 0.995f
+            statusText.color = t >= 1f
                 ? ParkingPalette.UiAccentSuccess
                 : (t > 0.0001f ? ParkingPalette.UiAccentInfo : ParkingPalette.UiAccentWarning);
         }
@@ -546,9 +549,9 @@ public class UIManager : MonoBehaviour
 
     private static string FormatTime(float seconds)
     {
-        float clamped = Mathf.Max(0f, seconds);
-        int mins = Mathf.FloorToInt(clamped / 60f);
-        int secs = Mathf.FloorToInt(clamped % 60f);
+        int wholeSeconds = Mathf.CeilToInt(Mathf.Max(0f, seconds));
+        int mins = wholeSeconds / 60;
+        int secs = wholeSeconds % 60;
         return $"{mins:00}:{secs:00}";
     }
 }

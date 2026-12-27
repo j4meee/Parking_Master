@@ -23,7 +23,7 @@ public sealed class GameManager : MonoBehaviour
     [SerializeField, Min(1f)] private float timeLimit = 60f;
 
     private GameState state;
-    private float remainingTime;
+    private double deadline;
 
     private void OnEnable()
     {
@@ -50,31 +50,34 @@ public sealed class GameManager : MonoBehaviour
 
     private void Start()
     {
-        remainingTime = timeLimit;
+        // Scaled time stops while the pause menu is open.
+        deadline = Time.timeAsDouble + timeLimit;
         uiManager.SetLevelInfo(levelNumber, challengeName);
-        uiManager.UpdateTimer(remainingTime);
+        uiManager.UpdateTimer(timeLimit);
     }
 
     private void Update()
     {
-        if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
-        {
-            if (state == GameState.Playing)
-                PauseGame();
-            else if (state == GameState.Paused)
-                ResumeGame();
+        if (state == GameState.Playing)
+            RefreshTimer();
 
-            return;
-        }
-
-        if (state != GameState.Playing)
+        if (Keyboard.current?.escapeKey.wasPressedThisFrame != true)
             return;
 
-        remainingTime = Mathf.Max(0f, remainingTime - Time.deltaTime);
-        uiManager.UpdateTimer(remainingTime);
+        if (state == GameState.Playing)
+            PauseGame();
+        else if (state == GameState.Paused)
+            ResumeGame();
+    }
 
-        if (remainingTime <= 0f)
+    private int RefreshTimer()
+    {
+        float remaining = Mathf.Max(0f, (float)(deadline - Time.timeAsDouble));
+        uiManager.UpdateTimer(remaining);
+        if (remaining <= 0f)
             LoseGame("TIME'S UP!");
+
+        return Mathf.CeilToInt(remaining);
     }
 
     private void PauseGame()
@@ -99,10 +102,15 @@ public sealed class GameManager : MonoBehaviour
         if (state != GameState.Playing)
             return;
 
+        // Parking can finish in FixedUpdate before this frame's countdown update.
+        int secondsLeft = RefreshTimer();
+        if (secondsLeft == 0)
+            return;
+
         state = GameState.Won;
         SetGameplayActive(false);
 
-        int score = 500 + Mathf.CeilToInt(remainingTime) * 10 + uiManager.CurrentLives * 100;
+        int score = 500 + secondsLeft * 10 + uiManager.CurrentLives * 100;
         LevelHighScores.SaveIfHigher(levelNumber, score);
         uiManager.ShowWinPanel(score, showNextLevel: levelNumber < LevelManager.LevelCount);
     }

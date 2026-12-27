@@ -111,7 +111,17 @@ public class PlayerCarController : MonoBehaviour
     {
         KeepCursorHidden();
 
-        // Read keyboard input here; apply WheelCollider physics in FixedUpdate.
+        ReadDrivingInput();
+    }
+
+    private void OnEnable()
+    {
+        // Physics may run before Update after resuming from pause.
+        ReadDrivingInput();
+    }
+
+    private void ReadDrivingInput()
+    {
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null)
         {

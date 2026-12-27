@@ -202,7 +202,7 @@
         },
         {
             "key": "green_bay_initial",
-            "english": "P IN THE GREEN BAY",
+            "english": "PARK IN THE GREEN BAY",
             "khmer": "ចតក្នុងប្រអប់ពណ៌បៃតង"
         },
         {
@@ -322,8 +322,8 @@
         },
         {
             "key": "role_vehicle",
-            "english": "Vehicle physics and camera",
-            "khmer": "រូបវិទ្យារថយន្ត និងកាមេរ៉ា"
+            "english": "Vehicle logic, camera, theme and level's gameplay",
+            "khmer": "តក្កវិជ្ជាបញ្ជារថយន្ត កាមេរ៉ា រចនាបថ និងរបៀបលេងក្នុងកម្រិតនីមួយៗ"
         },
         {
             "key": "role_parking",
@@ -337,8 +337,8 @@
         },
         {
             "key": "role_game",
-            "english": "Game flow, levels and scoring",
-            "khmer": "ដំណើរការហ្គេម កម្រិត និងពិន្ទុ"
+            "english": "Game flow, scoring and high score",
+            "khmer": "លំហូរហ្គេម ការគណនាពិន្ទុ និងពិន្ទុខ្ពស់បំផុត"
         },
         {
             "key": "resources_heading",

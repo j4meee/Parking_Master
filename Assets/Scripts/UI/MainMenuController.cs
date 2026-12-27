@@ -79,6 +79,10 @@ public class MainMenuController : MonoBehaviour
 
     private void Awake()
     {
+        // UpdateLevelSelectScroll handles wheel input, including over the viewport.
+        if (levelScrollRect != null)
+            levelScrollRect.scrollSensitivity = 0f;
+
         WireButton(playButton, SelectLevel1);
         WireButton(selectLevelButton, OpenLevelSelect);
         WireButton(howToPlayButton, OpenHowToPlay);
@@ -214,6 +218,7 @@ public class MainMenuController : MonoBehaviour
         if (Mathf.Abs(clamped - start) < 0.001f)
             return false;
 
+        levelScrollRect.StopMovement();
         targetHorizontalScroll = clamped;
         hasScrollTarget = true;
         return true;

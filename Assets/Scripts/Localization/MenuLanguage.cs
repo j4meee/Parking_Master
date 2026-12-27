@@ -89,6 +89,7 @@ public sealed class MenuLanguage : MonoBehaviour
             case "PLAY": return "play";
             case "SELECT LEVEL": return "select_level";
             case "HOW TO PLAY": return "how_to_play";
+            case "CREDITS": return "credits";
             case "QUIT": return "quit";
             case "BACK": return "back";
             case "NEXT": return "next";

@@ -70,8 +70,42 @@ public class MainMenuController : MonoBehaviour
     private bool hasScrollTarget;
     private float targetHorizontalScroll;
 
+    private Button creditsButton;
+
+    private void CreateCreditsButton()
+    {
+        if (!howToPlayButton || !quitButton || !playButton || !selectLevelButton) return;
+        creditsButton = Instantiate(howToPlayButton, howToPlayButton.transform.parent);
+        creditsButton.name = "CreditsButton";
+        creditsButton.transform.SetSiblingIndex(quitButton.transform.GetSiblingIndex());
+        var icon = creditsButton.transform.Find("Icon");
+        if (icon) icon.gameObject.SetActive(false);
+        var label = creditsButton.GetComponentInChildren<TMP_Text>(true);
+        label.text = "CREDITS";
+        var offset = label.rectTransform.anchoredPosition;
+        label.rectTransform.anchoredPosition = new Vector2(0, offset.y);
+        creditsButton.onClick = new Button.ButtonClickedEvent();
+        WireButton(creditsButton, OpenCredits);
+
+        // Five equal rows fit between the existing subtitle and artwork credit.
+        var buttons = new[] { playButton, selectLevelButton, howToPlayButton, creditsButton, quitButton };
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            var rect = (RectTransform)buttons[i].transform;
+            rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -166 - 93 * i);
+            rect.localScale = new Vector3(0.91f, 0.91f, 1f);
+        }
+    }
+
+    private void OpenCredits()
+    {
+        PlaySfx(buttonClickClip, 0.88f);
+        CreditsController.Open();
+    }
+
     private void Awake()
     {
+        CreateCreditsButton();
         WireButton(playButton, SelectLevel1);
         WireButton(selectLevelButton, OpenLevelSelect);
         WireButton(howToPlayButton, OpenHowToPlay);
@@ -96,6 +130,7 @@ public class MainMenuController : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (creditsButton) creditsButton.onClick.RemoveListener(OpenCredits);
         if (playButton != null) playButton.onClick.RemoveListener(SelectLevel1);
         if (selectLevelButton != null) selectLevelButton.onClick.RemoveListener(OpenLevelSelect);
         if (howToPlayButton != null) howToPlayButton.onClick.RemoveListener(OpenHowToPlay);

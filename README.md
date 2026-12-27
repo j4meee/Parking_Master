@@ -14,6 +14,12 @@ The gameplay video link is pending.
 
 The Windows download link is pending. You can [play in the Unity Editor](#play-in-the-unity-editor) from the project source.
 
+## Inspiration and credits
+
+*Car Parking Multiplayer* by olzhass inspired the tight-space parking challenges. Choose **Credits** on the main menu or **View Credits** after the final score to watch a 32-second credit roll in the selected language. Select **Skip** or press **Esc** to return to the main menu early.
+
+The credits use a separate dusk scene and an original instrumental, *After Hours*, generated with OpenAI Sound. Menu artwork is credited to jcomp / Magnific.
+
 ## Objective
 
 Complete all three parking challenges. Finish quickly and protect your lives to earn a higher score.
@@ -119,7 +125,7 @@ Keep Unity's `.meta` files alongside their assets so references in scenes and pr
 
 ### English and Khmer support
 
-[LanguageManager.cs](Assets/Scripts/Localization/LanguageManager.cs) loads **58 translation entries** from [translations.json](Assets/Localization/Translations/translations.json). It saves the selected language in `PlayerPrefs` under `SelectedLanguage` and notifies the UI when the selection changes.
+[LanguageManager.cs](Assets/Scripts/Localization/LanguageManager.cs) loads **77 translation entries** from [translations.json](Assets/Localization/Translations/translations.json). It saves the selected language in `PlayerPrefs` under `SelectedLanguage` and notifies the UI when the selection changes.
 
 Khmer labels use **Noto Sans Khmer** and UI Toolkit's Advanced Text Generator to position vowels and stacked consonants. The original menu buttons and gameplay controls handle player input in both languages.
 
@@ -128,7 +134,7 @@ To edit a translation, keep its key unchanged and save the JSON as UTF-8. Some g
 ## Create a playable build
 
 1. Open **File → Build Profiles** in Unity and select Windows. Install Windows build support through Unity Hub if needed.
-2. Check the [scene list](ProjectSettings/EditorBuildSettings.asset). Enable these four scenes in order. Leave the development test scenes out of the build.
+2. Check the [scene list](ProjectSettings/EditorBuildSettings.asset). Enable these five scenes in order. Leave the development test scenes out of the build.
 
    | Build index | Scene |
    | ---: | --- |
@@ -136,6 +142,7 @@ To edit a translation, keep its key unchanged and save the JSON as UTF-8. Some g
    | 1 | [Level1](Assets/Scenes/Level1.unity) |
    | 2 | [Level2](Assets/Scenes/Level2.unity) |
    | 3 | [Level3](Assets/Scenes/Level3.unity) |
+   | 4 | [Credits](Assets/Scenes/Credits.unity) |
 
 3. Choose **Build** and select an empty output folder outside `Assets`.
 4. Launch the executable and run the checks below.

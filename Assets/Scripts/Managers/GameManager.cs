@@ -133,7 +133,10 @@ public sealed class GameManager : MonoBehaviour
 
     private void LoadNextLevel()
     {
-        if (state == GameState.Won && levelNumber < LevelManager.LevelCount)
+        if (state != GameState.Won) return;
+        if (levelNumber == LevelManager.LevelCount)
+            CreditsController.Open();
+        else
             levelManager.LoadLevel(levelNumber + 1);
     }
 }

@@ -289,6 +289,101 @@
             "key": "lose_tip",
             "english": "Slow down before turning and check your mirrors.",
             "khmer": "បន្ថយល្បឿនមុនពេលបត់ និងមើលកញ្ចក់ក្រោយ។"
+        },
+        {
+            "key": "credits",
+            "english": "CREDITS",
+            "khmer": "ក្រុមអភិវឌ្ឍន៍"
+        },
+        {
+            "key": "view_credits",
+            "english": "VIEW CREDITS",
+            "khmer": "មើលក្រុមអភិវឌ្ឍន៍"
+        },
+        {
+            "key": "skip_credits",
+            "english": "Skip",
+            "khmer": "រំលង"
+        },
+        {
+            "key": "inspiration",
+            "english": "GAME INSPIRATION",
+            "khmer": "ការបំផុសគំនិត"
+        },
+        {
+            "key": "inspiration_detail",
+            "english": "Inspired by the challenge of steering into tight spaces in Car Parking Multiplayer by olzhass.",
+            "khmer": "ហ្គេមរបស់ olzhass បានផ្តល់គំនិតឱ្យយើងបង្កើតវិញ្ញាសាចតរថយន្តក្នុងទីចង្អៀត។"
+        },
+        {
+            "key": "team_heading",
+            "english": "DEVELOPMENT TEAM",
+            "khmer": "ក្រុមអភិវឌ្ឍន៍"
+        },
+        {
+            "key": "role_vehicle",
+            "english": "Vehicle physics and camera",
+            "khmer": "រូបវិទ្យារថយន្ត និងកាមេរ៉ា"
+        },
+        {
+            "key": "role_parking",
+            "english": "Parking checks, lives and localization",
+            "khmer": "ការផ្ទៀងផ្ទាត់ការចត ចំនួនជីវិត និងការបកប្រែ"
+        },
+        {
+            "key": "role_world",
+            "english": "Environments, interface and sound effects",
+            "khmer": "បរិយាកាសហ្គេម ផ្ទាំងបញ្ជា និងសំឡេង"
+        },
+        {
+            "key": "role_game",
+            "english": "Game flow, levels and scoring",
+            "khmer": "ដំណើរការហ្គេម កម្រិត និងពិន្ទុ"
+        },
+        {
+            "key": "resources_heading",
+            "english": "ASSETS & RESOURCES",
+            "khmer": "ធនធានដែលបានប្រើ"
+        },
+        {
+            "key": "kenney_use",
+            "english": "City and car kits, roads, skies, icons and sounds",
+            "khmer": "អគារ រថយន្ត ផ្លូវ មេឃ រូបតំណាង និងសំឡេង"
+        },
+        {
+            "key": "art_use",
+            "english": "Menu artwork",
+            "khmer": "រូបភាពម៉ឺនុយ"
+        },
+        {
+            "key": "font_use",
+            "english": "Khmer typography",
+            "khmer": "ពុម្ពអក្សរខ្មែរ"
+        },
+        {
+            "key": "engine_use",
+            "english": "Game engine and interface tools",
+            "khmer": "កម្មវិធីបង្កើតហ្គេម និងឧបករណ៍រចនាផ្ទាំងបញ្ជា"
+        },
+        {
+            "key": "music_use",
+            "english": "Original credits music generated with OpenAI Sound",
+            "khmer": "តន្ត្រីបញ្ចប់ហ្គេម បង្កើតដោយ OpenAI Sound"
+        },
+        {
+            "key": "thanks_heading",
+            "english": "SPECIAL THANKS",
+            "khmer": "សូមថ្លែងអំណរគុណ"
+        },
+        {
+            "key": "thanks_detail",
+            "english": "To our Game Development lecturer and everyone who tested the game.",
+            "khmer": "សូមអរគុណលោកគ្រូបង្រៀនមុខវិជ្ជាអភិវឌ្ឍន៍ហ្គេម និងអ្នកដែលបានសាកល្បងហ្គេមរបស់យើង។"
+        },
+        {
+            "key": "thank_player",
+            "english": "Thank you for playing!",
+            "khmer": "អរគុណសម្រាប់ការលេង!"
         }
     ]
 }

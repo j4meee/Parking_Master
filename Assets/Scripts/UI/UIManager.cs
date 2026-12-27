@@ -386,11 +386,16 @@ public class UIManager : MonoBehaviour
                 : parkingTip;
         }
 
-        if (nextLevelButton != null) nextLevelButton.gameObject.SetActive(showNextLevel);
+        if (nextLevelButton != null)
+        {
+            var label = nextLevelButton.GetComponentInChildren<TMP_Text>(true);
+            if (label != null) label.text = showNextLevel ? "NEXT LEVEL" : "VIEW CREDITS";
+            nextLevelButton.gameObject.SetActive(true);
+        }
         if (retryButton != null) retryButton.gameObject.SetActive(true);
         if (mainMenuButton != null) mainMenuButton.gameObject.SetActive(true);
 
-        SelectButton(showNextLevel && nextLevelButton != null ? nextLevelButton : retryButton);
+        SelectButton(nextLevelButton != null ? nextLevelButton : retryButton);
     }
 
     public void ShowLosePanel(string reason, string parkingTip = DefaultLoseTip)

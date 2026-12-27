@@ -1,32 +1,22 @@
 # Parking Master
 
-Parking Master is a single-player 3D driving game built in Unity for the Year 3, Term 1 Game Development final project at CADT.
+Parking Master is a single-player 3D driving game built with Unity 6.3 for the Year 3, Term 1 Game Development final project at CADT.
 
-Drive into a marked bay, line up the car and hold it still for two seconds. The first level gives you a wide space to practice. The next two ask you to reverse between cars and parallel park beside a kerb.
+Drive into the green bay, line up the car and hold it still for **one second**. Start with forward parking, reverse between parked cars, then parallel park beside the kerb before time runs out.
+
+[Rules](#rules) · [Controls](#controls) · [Setup](#setup) · [Windows build](#create-a-playable-build) · [Team](#team-members-and-contributions)
 
 ## Gameplay video
 
-**Video link** — Pending.
+The gameplay video link is pending.
 
 ## Playable build download
 
-**Windows download** — Pending. You can [play in the Unity Editor](#play-in-the-unity-editor) using the project source.
+The Windows download link is pending. You can [play in the Unity Editor](#play-in-the-unity-editor) from the project source.
 
 ## Objective
 
-Complete all three parking challenges before each level’s timer runs out. Park quickly and protect your lives to earn a higher score.
-
-## Rules
-
-- You start each level with **three lives**. Running out of time or losing your last life ends the attempt.
-- A collision with an obstacle costs one life if the impact speed perpendicular to the surface reaches **1 m/s**. Gentle taps below that threshold are ignored. The three level scenes give you **1.5 seconds** between damage events.
-- Fit all four corners of the car inside the highlighted bay. Face the required direction and stay within **15°** of the bay’s alignment.
-- Brake until your speed is **0.2 m/s or less**. Keep all parking conditions satisfied for **two continuous seconds**. Moving too fast, turning too far or crossing a boundary resets the progress bar.
-- After a successful attempt, select **NEXT LEVEL** to continue. Level 3 ends with the completion screen. Select **RETRY** to improve your score or **MAIN MENU** to return home.
-
-Each successful park earns **500 points**, plus **10 points per remaining second** (rounded up) and **100 points per remaining life**. Finishing with 30 seconds and two lives left earns 1,000 points.
-
-### Level configuration
+Complete all three parking challenges. Finish quickly and protect your lives to earn a higher score.
 
 | Level | Challenge | Time limit | How to park |
 | --- | --- | ---: | --- |
@@ -34,34 +24,63 @@ Each successful park earns **500 points**, plus **10 points per remaining second
 | 2 | Reverse parking | 45 s | Back into the bay between parked cars. |
 | 3 | Parallel parking | 40 s | Line up beside the kerb. Either direction is accepted. |
 
-Choose **PLAY** to start at Level 1 or **SELECT LEVEL** to practice any challenge directly.
+## Main menu and features
+
+- **Play** starts Level 1 from the 3D café street menu. **Select Level** opens a horizontal list of all three challenges.
+- **English / ភាសាខ្មែរ** switches the menu, instructions, driving display, pause screen and results between English and Khmer. The game remembers your choice the next time you play.
+- **How to Play** opens the controls page. Select **Next** to read the parking rules and **Back** to return to the controls.
+- **Driving display** shows the level, lives, time remaining, parking progress, speed and gear.
+- **Sound effects** provide feedback for menu actions, damage, parking confirmation, the countdown, pause, winning and losing.
+
+## Rules
+
+1. **Fit inside the bay.** All four corners of the car must be inside the marked area. Face the direction required by the level and stay within **15°** of the bay's alignment.
+2. **Stop and hold for one second.** The car must move at **0.02 m/s or less** and turn at **0.01 rad/s or less**. The progress bar starts filling as soon as all conditions are met. Leaving the bay, turning out of alignment or moving too fast resets it.
+3. **Protect your three lives.** An obstacle collision costs one life when the impact speed perpendicular to the surface reaches **1 m/s**. Objects tagged `DamageOnContact` also cost a life on contact, even at low speed. Each level allows **1.5 seconds** between damage events.
+4. **Beat the timer.** Running out of time or losing your last life ends the attempt. Choose **Retry** to try again.
+5. **Advance to the next challenge.** Select **Next Level** after Levels 1 and 2. Completing Level 3 opens the final results screen.
+
+### Scoring
+
+Each successful park earns **500 points** plus **100 points per remaining life**. The game rounds the time left up to the next whole second and awards **10 points per second**.
+
+| Example result | Points |
+| --- | ---: |
+| Successful parking | 500 |
+| 29.4 seconds left, rounded up to 30 | 300 |
+| 2 lives left | 200 |
+| **Total** | **1,000** |
 
 ## Controls
 
 | Input | Action |
 | --- | --- |
-| **W** | Accelerate forward |
-| **S** | Reverse |
+| **W / S** | Drive forward / reverse |
 | **A / D** | Steer left / right |
-| **Space** | Brake |
+| **Space** | Brake and hold the car still |
 | **Mouse movement** | Rotate the camera around the car |
-| **Esc** | Pause or resume driving, or close a main menu panel |
-| **Left mouse button** | Choose a menu option |
+| **Left mouse button** | Choose a menu option or language |
+| **Left / Right arrow** | Scroll through levels or switch How to Play pages |
+| **Esc** | Pause or resume driving, or return from a menu panel |
 
-To start the current level over while driving, press **Esc** and choose **RESTART**.
+To restart while driving, press **Esc** and choose **Restart**.
 
 ## Unity version and requirements
 
-- **Unity Editor** — [6000.3.8f1](ProjectSettings/ProjectVersion.txt) (Unity 6.3).
-- **Rendering** — Universal Render Pipeline (URP).
-- **Input** — Keyboard and mouse through Unity’s Input System.
-- **Development tools** — Unity Hub, Git and Git Large File Storage (Git LFS).
-- **Internet connection** — Required to fetch large assets and restore the [Unity packages](Packages/manifest.json) on first setup.
+| Component | Details |
+| --- | --- |
+| Unity Editor | [6000.3.8f1](ProjectSettings/ProjectVersion.txt) (Unity 6.3 LTS) |
+| Rendering and input | Universal Render Pipeline (URP) and Unity Input System |
+| Interface | Unity UI, TextMesh Pro and UI Toolkit |
+| Frame rate | [60 FPS target](Assets/Scripts/Managers/FrameRateLimiter.cs). Actual performance depends on the hardware. |
+| Development tools | Unity Hub, Git and Git Large File Storage (Git LFS) |
+
+An internet connection is needed on first setup to download large assets and restore the [Unity packages](Packages/manifest.json).
 
 ## Setup
 
 1. Install Unity Hub, Unity Editor **6000.3.8f1**, Git and Git LFS.
-2. Open a terminal in the folder where you want to keep the project. Run these commands to clone the repository and download the large assets.
+2. Open a terminal in the folder where you want to keep the project and run the following commands.
 
    ```bash
    git lfs install
@@ -70,25 +89,46 @@ To start the current level over while driving, press **Esc** and choose **RESTAR
    git lfs pull
    ```
 
-3. In Unity Hub, choose **Add project from disk**. Select the `Parking_Master` folder containing `Assets`, `Packages` and `ProjectSettings`.
+3. In Unity Hub, choose **Add project from disk**. Select the folder containing `Assets`, `Packages` and `ProjectSettings`.
 4. Open the project with the specified Editor version. Wait for Unity to restore packages and import assets.
-5. In the Project window, open [Assets/Scenes/MainMenu.unity](Assets/Scenes/MainMenu.unity).
 
-Keep Unity’s `.meta` files alongside their assets so references in scenes and prefabs stay intact.
+Keep Unity's `.meta` files alongside their assets so references in scenes and prefabs stay intact.
 
 ## Play in the Unity Editor
 
-1. Open `Assets/Scenes/MainMenu.unity`. The scenes in `Assets/Scenes/Testing` are for development.
-2. Press **Play** in the Unity toolbar, then select **PLAY** in the game menu.
-3. Drive toward the highlighted bay. Use the mouse to check the corners of the car.
-4. Hold **Space** once you are aligned. Watch the parking bar in the upper-right corner fill to **100%**.
-5. Select **NEXT LEVEL** after Levels 1 and 2. If you run out of time or lives, select **RETRY**.
-6. Press the Unity toolbar’s **Play** button again to exit Play Mode.
+1. Open [MainMenu.unity](Assets/Scenes/MainMenu.unity) and press **Play** in the Unity toolbar.
+2. Choose **English** or **ភាសាខ្មែរ** in the upper-right corner.
+3. Select **Play** to begin Level 1 or **Select Level** to practice a specific challenge.
+4. Drive toward the green bay. Rotate the camera to check the corners of the car.
+5. Line up the car and hold **Space** until the parking bar reaches **100%**.
+6. Press the Unity toolbar's **Play** button again to exit Play Mode.
+
+## Project structure
+
+| Path | Contents |
+| --- | --- |
+| [Assets/Scenes](Assets/Scenes) | Main menu and three playable levels |
+| [Assets/Scenes/Testing](Assets/Scenes/Testing) | Environment, gameplay and localization test scenes |
+| [Assets/Prefabs](Assets/Prefabs) | Reusable environment and UI objects |
+| [Assets/Scripts/Vehicle](Assets/Scripts/Vehicle) and [Camera](Assets/Scripts/Camera) | Car movement, steering, braking and camera controls |
+| [Assets/Scripts/Gameplay](Assets/Scripts/Gameplay) | Parking validation, collision damage and lives |
+| [Assets/Scripts/Managers](Assets/Scripts/Managers) | Game states, level transitions, scoring and frame rate |
+| [Assets/Scripts/UI](Assets/Scripts/UI) and [Audio](Assets/Scripts/Audio) | Menu navigation, driving display, result panels and sound playback |
+| [Assets/Scripts/Localization](Assets/Scripts/Localization) | Language selection, text updates and Khmer font sizing |
+| [Assets/Localization](Assets/Localization) | English and Khmer translations, fonts, layouts and styles |
+
+### English and Khmer support
+
+[LanguageManager.cs](Assets/Scripts/Localization/LanguageManager.cs) loads **58 translation entries** from [translations.json](Assets/Localization/Translations/translations.json). It saves the selected language in `PlayerPrefs` under `SelectedLanguage` and notifies the UI when the selection changes.
+
+Khmer labels use **Noto Sans Khmer** and UI Toolkit's Advanced Text Generator to position vowels and stacked consonants. The original menu buttons and gameplay controls handle player input in both languages.
+
+To edit a translation, keep its key unchanged and save the JSON as UTF-8. Some gameplay messages are matched by their English text. If you change an English prompt, update the matching string in the gameplay code too. Check both languages in [LocalizationTest](Assets/Scenes/Testing/LocalizationTest.unity) and in the affected game scene.
 
 ## Create a playable build
 
 1. Open **File → Build Profiles** in Unity and select Windows. Install Windows build support through Unity Hub if needed.
-2. Check the [scene list](ProjectSettings/EditorBuildSettings.asset). Enable these four scenes in order so the game launches at the main menu.
+2. Check the [scene list](ProjectSettings/EditorBuildSettings.asset). Enable these four scenes in order. Leave the development test scenes out of the build.
 
    | Build index | Scene |
    | ---: | --- |
@@ -98,38 +138,53 @@ Keep Unity’s `.meta` files alongside their assets so references in scenes and 
    | 3 | [Level3](Assets/Scenes/Level3.unity) |
 
 3. Choose **Build** and select an empty output folder outside `Assets`.
-4. Launch the executable. Test level selection, pause, retry, both loss conditions and the full run from Level 1 through Level 3.
-5. Zip the entire output folder, including the executable, its `_Data` folder and the generated runtime files. After uploading the archive, add the download link above.
+4. Launch the executable and run the checks below.
+5. Zip the entire output folder, including the executable, its `_Data` folder and the generated runtime files.
 
 ## Play a downloaded build
 
 1. Once the [Windows build](#playable-build-download) is available, download the ZIP file and extract it completely.
-2. Open the extracted folder and run the game’s `.exe` file. Keep the accompanying files in place.
-3. Select **HOW TO PLAY** to review the controls or **PLAY** to begin.
+2. Open the extracted folder and run the game's `.exe` file. Keep the accompanying files in place.
+3. Select **How to Play** to review the controls and parking rules or **Play** to begin.
 
-The standalone build runs without Unity Editor.
+The standalone build runs without the Unity Editor.
+
+## Final build checklist
+
+- [ ] Switch languages, restart the game and confirm the selection is remembered.
+- [ ] Check both How to Play pages and all three level cards in English and Khmer.
+- [ ] Complete all three levels in order and verify the final results screen.
+- [ ] Confirm parking takes one continuous second. Move out of position halfway through and verify the bar resets.
+- [ ] Test a light tap, a damaging collision, loss of all lives and a timeout.
+- [ ] Check the score against the remaining time and lives.
+- [ ] Test pause, resume, restart, retry and return to the main menu.
+- [ ] Check sound effects, Khmer text readability and frame rate on the presentation computer.
 
 ## Team members and contributions
 
 | Team member | Contributions |
 | --- | --- |
 | **Eng Vathana** | Game states, countdown, scoring, pause and resume, scene loading, level progression and gameplay integration. |
-| **Samnang Rithybot** | Four-corner parking validation, alignment and speed checks, two-second confirmation, collision damage, lives, HUD updates and gameplay events. |
+| **Samnang Rithybot** | Four-corner parking validation, alignment and speed checks, one-second confirmation, collision damage, lives, English and Khmer localization, and Khmer text rendering. |
 | **Kim Sambath** | Vehicle physics, wheel controls, third-person camera, parking direction checks and adjustments to the reverse and parallel parking layouts. |
-| **Hem Eamsocheat** | Parking environments, lighting, target bay highlights, main menu, level selection, driving HUD, pause and result panels. |
+| **Hem Eamsocheat** | Parking environments, lighting, 3D main menu, level selection, How to Play pages, driving display, pause and result panels, sound effects and the frame rate setting. |
 
 ## Asset references and credits
 
 | Asset | Creator or source | Use |
 | --- | --- | --- |
-| [Car Kit 3.1](Assets/kenney_car-kit/License.txt) | Kenney | Vehicle and parking environment assets |
-| [City Kit Roads 2.2](Assets/kenney_city-kit-roads/License.txt) | Kenney | Road and street assets |
+| [Car Kit 3.1](Assets/kenney_car-kit/License.txt) | Kenney | Vehicles and parking environment |
+| [City Kit Commercial 2.1](Assets/License.txt) | Kenney | Commercial buildings |
+| [City Kit Roads 2.2](Assets/kenney_city-kit-roads/License.txt) | Kenney | Roads and street assets |
 | [City Kit Suburban 2.0](Assets/kenney_city-kit-suburban_20/License.txt) | Kenney | Buildings and surrounding scenery |
 | [Game Icons](Assets/kenney_game-icons/license.txt) | Kenney Vleugels | Interface icons |
+| [Interface Sounds 1.0](Assets/kenney_interface-sounds/License.txt) | Kenney | Menu and gameplay feedback |
+| [Skyboxes 1.0](Assets/kenney_skyboxes/License.txt) | Kenney | Sky backgrounds |
 | [Cartoon Sports Car](<Assets/Models/Car/Cartoon Sports Car/prefabs/CARRERA.prefab>) | Creator unconfirmed | Player vehicle model |
-| [TextMesh Pro](<Assets/TextMesh Pro>) | Unity | Menu labels, timer, speed and parking feedback |
+| [Noto Sans Khmer](https://fonts.google.com/noto/specimen/Noto+Sans+Khmer) | Noto project | [Khmer font](Assets/Localization/Fonts/NotoSansKhmer-Regular.ttf) |
+| [TextMesh Pro](<Assets/TextMesh Pro>) | Unity | English labels and numeric displays |
 
-The four linked Kenney license files specify CC0. Other third-party assets retain their own licenses.
+The linked Kenney asset packs are distributed under CC0. Other third-party assets retain their own licenses.
 
 ## Tutorial references
 

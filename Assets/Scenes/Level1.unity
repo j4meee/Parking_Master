@@ -601,7 +601,7 @@ MonoBehaviour:
   maxParkingAngle: 15
   parkingDirection: 1
   maxStopSpeed: 0.02
-  requiredParkingTime: 2
+  requiredParkingTime: 1
   uiManager: {fileID: 981929648}
 --- !u!1001 &760523162
 PrefabInstance:

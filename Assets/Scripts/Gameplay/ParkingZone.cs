@@ -25,8 +25,7 @@ public class ParkingZone : MonoBehaviour
     private Rigidbody carBody;
     private bool isStopped;
 
-    [SerializeField] private float requiredParkingTime = 2f;
-    private const double HoldBeforeConfirmation = 1.0;
+    [SerializeField] private float requiredParkingTime = 1f;
     private double? validSince;
     private bool parkingCompleted = false;
 
@@ -199,14 +198,7 @@ public class ParkingZone : MonoBehaviour
 
         double now = Time.fixedTimeAsDouble;
         validSince ??= now;
-        double confirmationTime = now - validSince.Value - HoldBeforeConfirmation;
-        if (confirmationTime < 0.0)
-        {
-            if (uiManager != null)
-                uiManager.UpdateParkingProgress(0f, "HOLD POSITION");
-            return;
-        }
-
+        double confirmationTime = now - validSince.Value;
         if (confirmationTime >= requiredParkingTime)
         {
             parkingCompleted = true;

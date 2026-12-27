@@ -1317,7 +1317,7 @@ MonoBehaviour:
   maxParkingAngle: 15
   parkingDirection: 2
   maxStopSpeed: 0.02
-  requiredParkingTime: 2
+  requiredParkingTime: 1
   uiManager: {fileID: 1892715787}
 --- !u!1 &1026926049
 GameObject:

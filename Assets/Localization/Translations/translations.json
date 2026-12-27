@@ -172,8 +172,8 @@
         },
         {
             "key": "rules_body",
-            "english": "1. Fit all 4 car corners inside bay\n\n2. Align within 15 degrees. Reverse in Level 2\n\n3. Stop completely & hold 2 sec\n\n4. Protect 3 lives & beat timer",
-            "khmer": "១. ដាក់ជ្រុងទាំង ៤ នៃរថយន្តក្នុងប្រអប់ចត។\n\n២. ចតឱ្យលម្អៀងមិនលើស ១៥ ដឺក្រេ។ នៅកម្រិត ២ ត្រូវថយក្រោយចូលចត។\n\n៣. ឈប់ឱ្យស្ងៀមរយៈពេល ២ វិនាទី។\n\n៤. រក្សាជីវិតទាំង ៣ និងចតឱ្យទាន់ពេល។"
+            "english": "1. Fit all 4 car corners inside bay\n\n2. Align within 15 degrees. Reverse in Level 2\n\n3. Stop completely & hold 1 sec\n\n4. Protect 3 lives & beat timer",
+            "khmer": "១. ដាក់ជ្រុងទាំង ៤ នៃរថយន្តក្នុងប្រអប់ចត។\n\n២. ចតឱ្យលម្អៀងមិនលើស ១៥ ដឺក្រេ។ នៅកម្រិត ២ ត្រូវថយក្រោយចូលចត។\n\n៣. ឈប់ឱ្យស្ងៀមរយៈពេល ១ វិនាទី។\n\n៤. រក្សាជីវិតទាំង ៣ និងចតឱ្យទាន់ពេល។"
         },
         {
             "key": "forward_parking",

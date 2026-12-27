@@ -149,17 +149,6 @@ To edit a translation, keep its key unchanged and save the JSON as UTF-8. Some g
 
 The standalone build runs without the Unity Editor.
 
-## Final build checklist
-
-- [ ] Switch languages, restart the game and confirm the selection is remembered.
-- [ ] Check both How to Play pages and all three level cards in English and Khmer.
-- [ ] Complete all three levels in order and verify the final results screen.
-- [ ] Confirm parking takes one continuous second. Move out of position halfway through and verify the bar resets.
-- [ ] Test a light tap, a damaging collision, loss of all lives and a timeout.
-- [ ] Check the score against the remaining time and lives.
-- [ ] Test pause, resume, restart, retry and return to the main menu.
-- [ ] Check sound effects, Khmer text readability and frame rate on the presentation computer.
-
 ## Team members and contributions
 
 | Team member | Contributions |

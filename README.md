@@ -160,18 +160,23 @@ The standalone build runs without the Unity Editor.
 
 ## Asset references and credits
 
-| Asset | Creator or source | Use |
+Only assets actively used in the playable build scenes (`MainMenu`, `Level1`, `Level2`, and `Level3`) are listed below.
+
+| Asset | Creator or source | Used in project |
 | --- | --- | --- |
-| [Car Kit 3.1](Assets/kenney_car-kit/License.txt) | Kenney | Vehicles and parking environment |
-| [City Kit Commercial 2.1](Assets/License.txt) | Kenney | Commercial buildings |
-| [City Kit Roads 2.2](Assets/kenney_city-kit-roads/License.txt) | Kenney | Roads and street assets |
-| [City Kit Suburban 2.0](Assets/kenney_city-kit-suburban_20/License.txt) | Kenney | Buildings and surrounding scenery |
-| [Game Icons](Assets/kenney_game-icons/license.txt) | Kenney Vleugels | Interface icons |
-| [Interface Sounds 1.0](Assets/kenney_interface-sounds/License.txt) | Kenney | Menu and gameplay feedback |
-| [Skyboxes 1.0](Assets/kenney_skyboxes/License.txt) | Kenney | Sky backgrounds |
-| [Cartoon Sports Car](<Assets/Models/Car/Cartoon Sports Car/prefabs/CARRERA.prefab>) | Creator unconfirmed | Player vehicle model |
-| [Noto Sans Khmer](https://fonts.google.com/noto/specimen/Noto+Sans+Khmer) | Noto project | [Khmer font](Assets/Localization/Fonts/NotoSansKhmer-Regular.ttf) |
-| [TextMesh Pro](<Assets/TextMesh Pro>) | Unity | English labels and numeric displays |
+| [Car Kit 3.1](Assets/kenney_car-kit/License.txt) | Kenney | Parked vehicles and traffic cones (`sedan`, `suv`, `taxi`, `cone`) |
+| [City Kit Commercial 2.1](Assets/License.txt) | Kenney | Background city skyline, corner shop, and parasols (`building-a`–`n`, `building-skyscraper-a`–`e`, `detail-parasol-a`/`b`) |
+| [City Kit Roads 2.2](Assets/kenney_city-kit-roads/License.txt) | Kenney | Main menu street tiles, crosswalks, barriers, and lamps (`road-straight`, `road-crossing`, `road-crossroad-path`, `construction-barrier`, `light-curved`) |
+| [City Kit Suburban 2.0](Assets/kenney_city-kit-suburban_20/License.txt) | Kenney | Suburban houses, trees, fences, and planters (`building-type-a`–`d`, `tree-large`, `tree-small`, `fence-low`, `planter`) |
+| [Game Icons](Assets/kenney_game-icons/license.txt) | Kenney Vleugels | Menu and HUD icons plus 9-sliced box (`exit`, `fastForward`, `home`, `information`, `left`, `menuGrid`, `mouse`, `next`, `pause`, `return`, `right`, `stop`, `target`, `trophy`, `warning`) |
+| [Interface Sounds 1.0](Assets/kenney_interface-sounds/License.txt) | Kenney | Menu and HUD feedback SFX (`confirmation_001`/`002`/`004`, `drop_003`, `error_006`/`007`, `glass_004`, `maximize_008`, `minimize_008`, `toggle_001`/`002`) |
+| [Skyboxes 1.0](Assets/kenney_skyboxes/License.txt) | Kenney | Daytime, morning, and night skyboxes (`skybox-day`, `skybox-morning`, `skybox-night`) |
+| [Menu UI Panels & Buttons](Assets/Materials/MenuUI) | jcomp on Magnific | Glossy menu window, inset cards, and buttons (`Window`, `Inset`, `Gold`, `Pink`, `Teal`, `Ice`) |
+| [Cartoon Sports Car](<Assets/Models/Car/Cartoon Sports Car/prefabs/CARRERA.prefab>) | Creator unconfirmed | Player vehicle and main menu hero car (`CARRERA`) |
+| [Khmer Road Signs](Assets/Materials/Environment/RoadSigns) | Project asset | Street signs used in scenes (`Stop`, `ParkingRight`) |
+| [HUD Life Heart](Assets/Prefabs/UI/LifeHeart.png) | Project asset | Lives indicator icon in gameplay HUD (`LifeHeart`) |
+| [Noto Sans Khmer](https://fonts.google.com/noto/specimen/Noto+Sans+Khmer) | Noto project | Khmer UI font ([NotoSansKhmer-Regular.ttf](Assets/Localization/Fonts/NotoSansKhmer-Regular.ttf)) |
+| [TextMesh Pro](<Assets/TextMesh Pro>) | Unity | English UI font (`LiberationSans SDF`) and numeric HUD labels |
 
 The linked Kenney asset packs are distributed under CC0. Other third-party assets retain their own licenses.
 

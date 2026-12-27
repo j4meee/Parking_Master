@@ -8,11 +8,11 @@ Drive into the green bay, line up the car and hold it still for **one second**. 
 
 ## Gameplay video
 
-The gameplay video link is pending.
+Video link :
 
 ## Playable build download
 
-The Windows download link is pending. You can [play in the Unity Editor](#play-in-the-unity-editor) from the project source.
+Download link :
 
 ## Inspiration and credits
 

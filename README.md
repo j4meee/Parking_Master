@@ -4,15 +4,15 @@ Parking Master is a single-player 3D driving game built with Unity 6.3 for the Y
 
 Drive into the green bay, line up the car and hold it still for **one second**. Start with forward parking, reverse between parked cars, then parallel park beside the kerb before time runs out.
 
-[Rules](#rules) · [Controls](#controls) · [Setup](#setup) · [Windows build](#create-a-playable-build) · [Team](#team-members-and-contributions)
+[Rules](#rules) · [Controls](#controls) · [Setup](#setup) · [Play a downloaded build](#play-a-downloaded-build) · [Team](#team-members-and-contributions)
 
 ## Gameplay video
 
-The gameplay video link is pending.
+[Watch the Parking Master gameplay video](https://youtu.be/QTZq5-RfquM)
 
 ## Playable build download
 
-The Windows download link is pending. You can [play in the Unity Editor](#play-in-the-unity-editor) from the project source.
+[Open the build folder on Google Drive](https://drive.google.com/drive/folders/1VxMt69w7N3tR6tAvaRr7r5k96X5sadaA?usp=sharing) and follow the [instructions for your platform](#play-a-downloaded-build).
 
 ## Inspiration and credits
 
@@ -49,6 +49,8 @@ Complete all three parking challenges. Finish quickly and protect your lives to 
 ### Scoring
 
 Each successful park earns **500 points** plus **100 points per remaining life**. The game rounds the time left up to the next whole second and awards **10 points per second**.
+
+The game saves your best score for each level on this device. Open **Select Level** to see your records.
 
 | Example result | Points |
 | --- | ---: |
@@ -113,7 +115,7 @@ Keep Unity's `.meta` files alongside their assets so references in scenes and pr
 
 | Path | Contents |
 | --- | --- |
-| [Assets/Scenes](Assets/Scenes) | Main menu and three playable levels |
+| [Assets/Scenes](Assets/Scenes) | Main menu, three playable levels and credits |
 | [Assets/Scenes/Testing](Assets/Scenes/Testing) | Environment, gameplay and localization test scenes |
 | [Assets/Prefabs](Assets/Prefabs) | Reusable environment and UI objects |
 | [Assets/Scripts/Vehicle](Assets/Scripts/Vehicle) and [Camera](Assets/Scripts/Camera) | Car movement, steering, braking and camera controls |
@@ -133,7 +135,7 @@ To edit a translation, keep its key unchanged and save the JSON as UTF-8. Some g
 
 ## Create a playable build
 
-1. Open **File → Build Profiles** in Unity and select Windows. Install Windows build support through Unity Hub if needed.
+1. Open **File → Build Profiles** in Unity and select **Windows** or **macOS**. Install the corresponding build support module through Unity Hub if needed.
 2. Check the [scene list](ProjectSettings/EditorBuildSettings.asset). Enable these five scenes in order. Leave the development test scenes out of the build.
 
    | Build index | Scene |
@@ -145,32 +147,34 @@ To edit a translation, keep its key unchanged and save the JSON as UTF-8. Some g
    | 4 | [Credits](Assets/Scenes/Credits.unity) |
 
 3. Choose **Build** and select an empty output folder outside `Assets`.
-4. Launch the executable and run the checks below.
-5. Zip the entire output folder, including the executable, its `_Data` folder and the generated runtime files.
+4. On the target platform, launch the game and check the main menu, all three levels and the credits.
+5. For Windows, zip the executable, its `_Data` folder and all accompanying runtime files together. For macOS, zip the entire `.app` bundle with its executable permissions intact.
 
 ## Play a downloaded build
 
-1. Once the [Windows build](#playable-build-download) is available, download the ZIP file and extract it completely.
-2. Open the extracted folder and run the game's `.exe` file. Keep the accompanying files in place.
-3. Select **How to Play** to review the controls and parking rules or **Play** to begin.
+Download the ZIP for your platform from the [build folder](#playable-build-download). You can play without installing Unity.
 
-The standalone build runs without the Unity Editor.
+- **Windows 64-bit**. Right-click `ParkingMaster-Windows.zip` and choose **Extract All**. Run `ParkingMaster.exe` from the extracted folder. Keep `UnityPlayer.dll`, `ParkingMaster_Data` and the other runtime files alongside the executable.
+- **macOS 12 or later (Intel or Apple Silicon)**. Double-click `ParkingMaster-macOS.zip` in Finder to extract it, then open `ParkingMaster.app`.
+
+Choose **How to Play** to review the controls and parking rules or **Play** to begin.
 
 ## Team members and contributions
 
 | Team member | Contributions |
 | --- | --- |
-| **Eng Vathana** | Game states, countdown, scoring, pause and resume, scene loading, level progression and gameplay integration. |
-| **Samnang Rithybot** | Four-corner parking validation, alignment and speed checks, one-second confirmation, collision damage, lives, English and Khmer localization, and Khmer text rendering. |
-| **Kim Sambath** | Vehicle physics, wheel controls, third-person camera, parking direction checks and adjustments to the reverse and parallel parking layouts. |
-| **Hem Eamsocheat** | Parking environments, lighting, 3D main menu, level selection, How to Play pages, driving display, pause and result panels, sound effects and the frame rate setting. |
+| **Kim Sambath** | Built the vehicle controls, wheel physics and third-person camera. Revised the reverse and parallel parking layouts, added direction checks, guide arrows and contact damage, and created Khmer road signs. Added city backgrounds and skyboxes, restyled the menus and HUD, and fixed countdown and parking progress display issues. |
+| **Samnang Rithybot** | Implemented parking zone detection, four-corner checks, alignment and speed checks, and the one-second hold. Added collision damage, lives and parking progress tracking. Built English and Khmer localization, adjusted Khmer text rendering, and added the bilingual credits scene, music and final results link. |
+| **Hem Eamsocheat** | Built the parking lot environments, lighting, target bay highlight and 3D street menu. Created the level selector, How to Play pages, driving HUD, pause and result panels, and the main menu Credits button. Added interface and gameplay sound effects and set the 60 FPS target. |
+| **Eng Vathana** | Implemented the countdown, pause and resume, win and loss handling, scoring, level loading, retries and progression. Saved each level's best score and displayed it on the Select Level screen. |
 
 ## Asset references and credits
 
-Only assets actively used in the playable build scenes (`MainMenu`, `Level1`, `Level2`, and `Level3`) are listed below.
+The following assets are used in the main menu, the three parking levels and the credits.
 
 | Asset | Creator or source | Used in project |
 | --- | --- | --- |
+| [After Hours](Assets/Audio/AfterHours.wav) | Generated with OpenAI Sound | Credits music |
 | [Car Kit 3.1](Assets/kenney_car-kit/License.txt) | Kenney | Parked vehicles and traffic cones (`sedan`, `suv`, `taxi`, `cone`) |
 | [City Kit Commercial 2.1](Assets/License.txt) | Kenney | Background city skyline, corner shop, and parasols (`building-a`–`n`, `building-skyscraper-a`–`e`, `detail-parasol-a`/`b`) |
 | [City Kit Roads 2.2](Assets/kenney_city-kit-roads/License.txt) | Kenney | Main menu street tiles, crosswalks, barriers, and lamps (`road-straight`, `road-crossing`, `road-crossroad-path`, `construction-barrier`, `light-curved`) |

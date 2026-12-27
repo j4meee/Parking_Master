@@ -22,6 +22,7 @@ public sealed class MenuLanguage : MonoBehaviour
     {
         public TMP_Text source;
         public Label label;
+        public int highScoreLevel;
         public readonly KhmerTextFit fit = new KhmerTextFit();
         public RectTransform viewport;
         public VisualElement clip;
@@ -43,9 +44,15 @@ public sealed class MenuLanguage : MonoBehaviour
         foreach (var source in menu.GetComponentsInChildren<TMP_Text>(true))
         {
             if (!source.enabled) continue;
-            string key = KeyFor(source);
+            int highScoreLevel = menu.GetHighScoreLevel(source);
+            string key = highScoreLevel > 0 ? "best_score" : KeyFor(source);
             if (key == null) continue;
-            var row = new Row { source = source, label = new Label { pickingMode = PickingMode.Ignore } };
+            var row = new Row
+            {
+                source = source,
+                highScoreLevel = highScoreLevel,
+                label = new Label { pickingMode = PickingMode.Ignore }
+            };
             row.label.AddToClassList("khmer");
             row.label.style.position = Position.Absolute;
             row.label.style.color = source.color;
@@ -69,6 +76,7 @@ public sealed class MenuLanguage : MonoBehaviour
         english.clicked += ChooseEnglish;
         khmer.clicked += ChooseKhmer;
         manager.OnLanguageChanged += Refresh;
+        menu.LevelSelectOpened += Refresh;
         Refresh();
     }
 
@@ -115,7 +123,9 @@ public sealed class MenuLanguage : MonoBehaviour
             bool translated = showKhmer && !string.IsNullOrEmpty(value) && value != row.label.name;
             row.source.enabled = !translated;
             row.label.text = translated ? value : "";
-            if (translated && row.source.name.EndsWith("Body"))
+            if (translated && row.highScoreLevel > 0)
+                row.label.text = $"{value}: {LevelHighScores.Get(row.highScoreLevel):N0}";
+            else if (translated && row.source.name.EndsWith("Body"))
                 row.label.text = value.Replace("\n\n", "\n");
             row.label.style.display = DisplayStyle.None;
         }
@@ -176,6 +186,7 @@ public sealed class MenuLanguage : MonoBehaviour
         if (english != null) english.clicked -= ChooseEnglish;
         if (khmer != null) khmer.clicked -= ChooseKhmer;
         if (manager) manager.OnLanguageChanged -= Refresh;
+        if (menu) menu.LevelSelectOpened -= Refresh;
         foreach (var row in rows)
         {
             if (row.source) row.source.enabled = true;

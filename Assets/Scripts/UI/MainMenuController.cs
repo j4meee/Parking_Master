@@ -30,6 +30,9 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private Button levelSelectBackButton;
     [SerializeField] private Button howToPlayBackButton;
 
+    [Header("Level High Scores")]
+    [SerializeField] private TMP_Text[] levelHighScoreLabels = Array.Empty<TMP_Text>();
+
     [Header("How To Play Pages")]
     [SerializeField] private GameObject howToPlayControlsPage;
     [SerializeField] private GameObject howToPlayRulesPage;
@@ -62,6 +65,7 @@ public class MainMenuController : MonoBehaviour
 
     public event Action<int> OnLevelRequested;
     public event Action OnQuitRequested;
+    internal event Action LevelSelectOpened;
 
     private bool hasScrollTarget;
     private float targetHorizontalScroll;
@@ -281,6 +285,13 @@ public class MainMenuController : MonoBehaviour
     public void OpenLevelSelect()
     {
         PlaySfx(buttonClickClip, 0.88f);
+        for (int index = 0; index < levelHighScoreLabels.Length; index++)
+        {
+            var label = levelHighScoreLabels[index];
+            if (label != null)
+                label.text = $"High score: {LevelHighScores.Get(index + 1):N0}";
+        }
+
         if (titlePanel != null) titlePanel.SetActive(false);
         if (levelSelectPanel != null) levelSelectPanel.SetActive(true);
         if (howToPlayPanel != null) howToPlayPanel.SetActive(false);
@@ -296,7 +307,10 @@ public class MainMenuController : MonoBehaviour
         }
 
         SelectButton(level1Button != null ? level1Button : levelSelectBackButton);
+        LevelSelectOpened?.Invoke();
     }
+
+    internal int GetHighScoreLevel(TMP_Text label) => Array.IndexOf(levelHighScoreLabels, label) + 1;
 
     public void OpenHowToPlay()
     {

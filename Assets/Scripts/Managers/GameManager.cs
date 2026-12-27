@@ -103,6 +103,7 @@ public sealed class GameManager : MonoBehaviour
         SetGameplayActive(false);
 
         int score = 500 + Mathf.CeilToInt(remainingTime) * 10 + uiManager.CurrentLives * 100;
+        LevelHighScores.SaveIfHigher(levelNumber, score);
         uiManager.ShowWinPanel(score, showNextLevel: levelNumber < LevelManager.LevelCount);
     }
 

@@ -632,7 +632,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28477843c21b7674dbdc71917947f000, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
-  translationKey: play
 --- !u!1 &1044529854
 GameObject:
   m_ObjectHideFlags: 0

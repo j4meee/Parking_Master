@@ -1,0 +1,55 @@
+.screen {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    background-color: #101d30;
+    color: #f6f9ff;
+    -unity-text-align: middle-center;
+}
+.menu {
+    width: 92%;
+    max-width: 400px;
+    height: 96%;
+    max-height: 468px;
+}
+.switcher {
+    flex-direction: row;
+    height: 16%;
+    max-height: 56px;
+    background-color: #25384f;
+    border-radius: 10px;
+    padding: 3px;
+}
+.choice {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin: 1px;
+    background-image: none;
+    background-color: #25384f;
+    color: #ffffff;
+    border-width: 0;
+    border-radius: 7px;
+    font-size: 18px;
+    -unity-text-align: middle-center;
+}
+.choice:hover { background-color: #38526f; }
+.choice.selected { background-color: #ffcc52; color: #101d30; }
+.title {
+    height: 15%;
+    font-size: 16px;
+    letter-spacing: 3px;
+    -unity-font-style: bold;
+    color: #ffcc52;
+}
+.localized {
+    flex-grow: 1;
+    flex-basis: 0;
+    font-size: 22px;
+    border-top-width: 1px;
+    border-top-color: #314057;
+    -unity-text-align: middle-center;
+}
+.khmer {
+    -unity-font-definition: url('/Assets/Localization/Fonts/KhmerFont_UIToolkit.asset');
+    -unity-text-generator: advanced;
+}

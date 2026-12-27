@@ -1,0 +1,29 @@
+.languages {
+    position: absolute;
+    right: 2%;
+    top: 2%;
+    flex-direction: row;
+    background-color: #10243e;
+    border-radius: 14px;
+    padding: 4px;
+}
+.choice {
+    width: 136px;
+    height: 52px;
+    margin: 0;
+    border-width: 0;
+    border-radius: 10px;
+    background-image: none;
+    background-color: #10243e;
+    color: white;
+    font-size: 22px;
+    -unity-text-align: middle-center;
+}
+.choice:hover { background-color: #244861; }
+.choice.selected { background-color: #ffcc64; color: #36200a; }
+.khmer {
+    -unity-font-definition: url('/Assets/Localization/Fonts/KhmerFont_UIToolkit.asset');
+    -unity-text-generator: advanced;
+}
+
+.choice.khmer { font-size: 26px; }

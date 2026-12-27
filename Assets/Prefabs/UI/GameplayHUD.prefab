@@ -5672,6 +5672,7 @@ GameObject:
   - component: {fileID: 4374523402312742622}
   - component: {fileID: 2551968218890400539}
   - component: {fileID: 7692151274273428564}
+  - component: {fileID: 8719800852971152384}
   m_Layer: 0
   m_Name: GameplayHUD
   m_TagString: Untagged
@@ -5823,3 +5824,20 @@ MonoBehaviour:
   retryButtonClip: {fileID: 8300000, guid: f2f45b2e6e462ee4e8fd8b0b3a94d3b3, type: 3}
   mainMenuButtonClip: {fileID: 8300000, guid: f2f45b2e6e462ee4e8fd8b0b3a94d3b3, type: 3}
   sfxVolume: 0.85
+--- !u!114 &8719800852971152384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9128818740442513382}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91297edc2514488ab3b7398ad66bb703, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::GameplayLanguage
+  panel: {fileID: 11400000, guid: 6805032ef6ac49418e0917dfc23ec099, type: 2}
+  khmerFont: {fileID: 11400000, guid: d0f45aaf4646e5640a3b205294d5897d, type: 2}
+  translations: {fileID: 4900000, guid: 86898ed96b091ef479728eef3c4ac034, type: 3}
+  pausePanel: {fileID: 2078554241857860713}
+  resultPanel: {fileID: 5872457897924972876}

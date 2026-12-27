@@ -97,6 +97,30 @@ public class LanguageManager : MonoBehaviour
         return key;
     }
 
+    // Entering a level directly in the Editor skips the main menu.
+    public static LanguageManager ForGameplay(TextAsset file)
+    {
+        if (Instance != null) return Instance;
+        var host = new GameObject("LanguageManager");
+        host.SetActive(false);
+        var manager = host.AddComponent<LanguageManager>();
+        manager.translationFile = file;
+        host.SetActive(true);
+        return manager;
+    }
+
+    // Match the actual HUD messages, keeping the formatted score intact.
+    public string KhmerForHud(string message)
+    {
+        if (string.IsNullOrEmpty(message) || database?.translations == null) return null;
+        if (message.StartsWith("SCORE ", StringComparison.Ordinal))
+            return GetText("score") + message.Substring(5);
+        foreach (var entry in database.translations)
+            if (entry.english == message) return entry.khmer;
+        return null;
+    }
+
+
     private void LoadLanguage()
     {
         int savedLanguage = PlayerPrefs.GetInt(LanguageKey, 0);

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -6,46 +7,55 @@ using UnityEngine.UIElements;
 [DefaultExecutionOrder(100)]
 public class LocalizedText : MonoBehaviour
 {
-    [SerializeField] private string translationKey = "play";
     private LanguageManager manager;
-    private Label englishLabel;
-    private Label khmerLabel;
+    private List<Label> labels;
+    private Button englishButton;
+    private Button khmerButton;
 
     private void OnEnable()
     {
         var root = GetComponent<UIDocument>().rootVisualElement;
-        englishLabel = root?.Q<Label>("EnglishLabel");
-        khmerLabel = root?.Q<Label>("KhmerLabel");
         manager = LanguageManager.Instance;
-        if (manager == null || englishLabel == null || khmerLabel == null)
+        if (root == null || manager == null)
         {
-            Debug.LogError("Check LanguageManager and the two labels in LocalizedTest.uxml.", this);
+            Debug.LogError("Enable the UI Document and LanguageManager first.", this);
             return;
         }
+
+        labels = root.Query<Label>(className: "localized").ToList();
+        englishButton = root.Q<Button>("EnglishButton");
+        khmerButton = root.Q<Button>("KhmerButton");
+        if (labels.Count == 0 || englishButton == null || khmerButton == null)
+        {
+            Debug.LogError("Check the labels and language buttons in LocalizedTest.uxml.", this);
+            return;
+        }
+
+        englishButton.clicked += manager.SetEnglish;
+        khmerButton.clicked += manager.SetKhmer;
         manager.OnLanguageChanged += UpdateText;
         UpdateText();
-    }
-
-    private void OnDisable()
-    {
-        if (manager != null)
-            manager.OnLanguageChanged -= UpdateText;
     }
 
     private void UpdateText()
     {
         bool khmer = manager.CurrentLanguage == LanguageManager.Language.Khmer;
-        englishLabel.style.display = khmer ? DisplayStyle.None : DisplayStyle.Flex;
-        khmerLabel.style.display = khmer ? DisplayStyle.Flex : DisplayStyle.None;
-        Label activeLabel = khmer ? khmerLabel : englishLabel;
-        activeLabel.text = manager.GetText(translationKey);
+        englishButton.EnableInClassList("selected", !khmer);
+        khmerButton.EnableInClassList("selected", khmer);
+
+        // Each label's UXML name matches a key in translations.json.
+        foreach (Label label in labels)
+        {
+            label.EnableInClassList("khmer", khmer);
+            label.text = manager.GetText(label.name);
+        }
     }
 
-    [ContextMenu("Refresh Translation")]
-    private void RefreshTranslation()
+    private void OnDisable()
     {
-        if (Application.isPlaying && isActiveAndEnabled && manager != null &&
-            englishLabel != null && khmerLabel != null)
-            UpdateText();
+        if (manager == null) return;
+        manager.OnLanguageChanged -= UpdateText;
+        if (englishButton != null) englishButton.clicked -= manager.SetEnglish;
+        if (khmerButton != null) khmerButton.clicked -= manager.SetKhmer;
     }
 }

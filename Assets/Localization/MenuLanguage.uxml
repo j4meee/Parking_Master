@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="/Assets/Localization/MenuLanguage.uss" />
+    <ui:VisualElement class="languages" picking-mode="Ignore">
+        <ui:Button name="EnglishButton" text="English" class="choice" />
+        <ui:Button name="KhmerButton" text="ភាសាខ្មែរ" class="choice khmer" />
+    </ui:VisualElement>
+</ui:UXML>

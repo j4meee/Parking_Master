@@ -30,11 +30,34 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private Button levelSelectBackButton;
     [SerializeField] private Button howToPlayBackButton;
 
+    [Header("How To Play Pages")]
+    [SerializeField] private GameObject howToPlayControlsPage;
+    [SerializeField] private GameObject howToPlayRulesPage;
+    [SerializeField] private Button howToPlayMenuButton;
+    [SerializeField] private Button howToPlayNextButton;
+    [SerializeField] private Button howToPlayRulesMenuButton;
+    [SerializeField] private Image howToPlayPage1Dot;
+    [SerializeField] private Image howToPlayPage2Dot;
+
+    private static readonly Color ActiveDotColor = new Color(0.55f, 0.82f, 0.96f, 1f);
+    private static readonly Color InactiveDotColor = new Color(0.28f, 0.36f, 0.45f, 0.85f);
+
+    [Header("Level Select Horizontal Scroll")]
+    [SerializeField] private UnityEngine.UI.ScrollRect levelScrollRect;
+    [SerializeField] private Button scrollLeftButton;
+    [SerializeField] private Button scrollRightButton;
+    [SerializeField, Range(0.1f, 1f)] private float scrollStep = 0.5f;
+    [SerializeField, Min(1f)] private float scrollSmoothSpeed = 10f;
+    [SerializeField, Min(0.01f)] private float wheelScrollMultiplier = 0.25f;
+
     [Header("Feedback")]
     [SerializeField] private TMP_Text statusText;
 
     public event Action<int> OnLevelRequested;
     public event Action OnQuitRequested;
+
+    private bool hasScrollTarget;
+    private float targetHorizontalScroll;
 
     private void Awake()
     {
@@ -46,7 +69,12 @@ public class MainMenuController : MonoBehaviour
         WireButton(level2Button, SelectLevel2);
         WireButton(level3Button, SelectLevel3);
         WireButton(levelSelectBackButton, ShowTitlePanel);
-        WireButton(howToPlayBackButton, ShowTitlePanel);
+        WireButton(howToPlayBackButton, HandleHowToPlayBackClicked);
+        WireButton(howToPlayMenuButton, ShowTitlePanel);
+        WireButton(howToPlayNextButton, ShowHowToPlayRules);
+        WireButton(howToPlayRulesMenuButton, ShowTitlePanel);
+        WireButton(scrollLeftButton, ScrollLevelsLeft);
+        WireButton(scrollRightButton, ScrollLevelsRight);
     }
 
     private void Start()
@@ -65,7 +93,12 @@ public class MainMenuController : MonoBehaviour
         if (level2Button != null) level2Button.onClick.RemoveListener(SelectLevel2);
         if (level3Button != null) level3Button.onClick.RemoveListener(SelectLevel3);
         if (levelSelectBackButton != null) levelSelectBackButton.onClick.RemoveListener(ShowTitlePanel);
-        if (howToPlayBackButton != null) howToPlayBackButton.onClick.RemoveListener(ShowTitlePanel);
+        if (howToPlayBackButton != null) howToPlayBackButton.onClick.RemoveListener(HandleHowToPlayBackClicked);
+        if (howToPlayMenuButton != null) howToPlayMenuButton.onClick.RemoveListener(ShowTitlePanel);
+        if (howToPlayNextButton != null) howToPlayNextButton.onClick.RemoveListener(ShowHowToPlayRules);
+        if (howToPlayRulesMenuButton != null) howToPlayRulesMenuButton.onClick.RemoveListener(ShowTitlePanel);
+        if (scrollLeftButton != null) scrollLeftButton.onClick.RemoveListener(ScrollLevelsLeft);
+        if (scrollRightButton != null) scrollRightButton.onClick.RemoveListener(ScrollLevelsRight);
     }
 
     private void Update()
@@ -79,6 +112,135 @@ public class MainMenuController : MonoBehaviour
                 ShowTitlePanel();
             }
         }
+
+        if (keyboard != null && howToPlayPanel != null && howToPlayPanel.activeInHierarchy &&
+            howToPlayControlsPage != null && howToPlayRulesPage != null)
+        {
+            if (keyboard.rightArrowKey.wasPressedThisFrame && howToPlayControlsPage.activeSelf)
+                ShowHowToPlayRules();
+            else if (keyboard.leftArrowKey.wasPressedThisFrame && howToPlayRulesPage.activeSelf)
+                ShowHowToPlayControls();
+        }
+
+        UpdateLevelSelectScroll();
+    }
+
+    public void ShowHowToPlayControls()
+    {
+        SetHowToPlayPage(showRulesPage: false);
+    }
+
+    public void ShowHowToPlayRules()
+    {
+        SetHowToPlayPage(showRulesPage: true);
+    }
+
+    private void HandleHowToPlayBackClicked()
+    {
+        if (howToPlayControlsPage != null && howToPlayRulesPage != null && howToPlayRulesPage.activeSelf)
+        {
+            ShowHowToPlayControls();
+            return;
+        }
+
+        ShowTitlePanel();
+    }
+
+    private void SetHowToPlayPage(bool showRulesPage)
+    {
+        if (howToPlayControlsPage != null) howToPlayControlsPage.SetActive(!showRulesPage);
+        if (howToPlayRulesPage != null) howToPlayRulesPage.SetActive(showRulesPage);
+
+        if (howToPlayMenuButton != null) howToPlayMenuButton.gameObject.SetActive(!showRulesPage);
+        if (howToPlayNextButton != null) howToPlayNextButton.gameObject.SetActive(!showRulesPage);
+        if (howToPlayBackButton != null) howToPlayBackButton.gameObject.SetActive(showRulesPage);
+        if (howToPlayRulesMenuButton != null) howToPlayRulesMenuButton.gameObject.SetActive(showRulesPage);
+
+        if (howToPlayPage1Dot != null) howToPlayPage1Dot.color = showRulesPage ? InactiveDotColor : ActiveDotColor;
+        if (howToPlayPage2Dot != null) howToPlayPage2Dot.color = showRulesPage ? ActiveDotColor : InactiveDotColor;
+
+        SelectButton(showRulesPage
+            ? (howToPlayRulesMenuButton != null ? howToPlayRulesMenuButton : howToPlayBackButton)
+            : (howToPlayNextButton != null ? howToPlayNextButton : howToPlayMenuButton));
+    }
+
+    public void ScrollLevelsLeft()
+    {
+        NudgeHorizontalScroll(-scrollStep);
+    }
+
+    public void ScrollLevelsRight()
+    {
+        NudgeHorizontalScroll(scrollStep);
+    }
+
+    private void NudgeHorizontalScroll(float delta)
+    {
+        if (levelScrollRect == null)
+            return;
+
+        float start = hasScrollTarget ? targetHorizontalScroll : levelScrollRect.horizontalNormalizedPosition;
+        targetHorizontalScroll = Mathf.Clamp01(start + delta);
+        hasScrollTarget = true;
+    }
+
+    private void UpdateLevelSelectScroll()
+    {
+        if (levelScrollRect == null || levelSelectPanel == null || !levelSelectPanel.activeInHierarchy)
+            return;
+
+        Mouse mouse = Mouse.current;
+        if (mouse != null)
+        {
+            // Cancel programmatic easing whenever the player clicks/drags manually.
+            if (mouse.leftButton.isPressed)
+                hasScrollTarget = false;
+
+            Vector2 scroll = mouse.scroll.ReadValue();
+            float wheelDelta = Mathf.Abs(scroll.x) > 0.01f ? scroll.x : -scroll.y;
+            if (Mathf.Abs(wheelDelta) > 0.01f)
+            {
+                float direction = Mathf.Sign(wheelDelta);
+                NudgeHorizontalScroll(direction * wheelScrollMultiplier);
+            }
+        }
+
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard != null)
+        {
+            if (keyboard.leftArrowKey.wasPressedThisFrame)
+                ScrollLevelsLeft();
+            else if (keyboard.rightArrowKey.wasPressedThisFrame)
+                ScrollLevelsRight();
+        }
+
+        if (hasScrollTarget)
+        {
+            float current = levelScrollRect.horizontalNormalizedPosition;
+            float next = Mathf.MoveTowards(current, targetHorizontalScroll, scrollSmoothSpeed * Time.unscaledDeltaTime * 0.35f);
+            next = Mathf.Lerp(next, targetHorizontalScroll, 1f - Mathf.Exp(-scrollSmoothSpeed * Time.unscaledDeltaTime));
+            levelScrollRect.horizontalNormalizedPosition = next;
+
+            if (Mathf.Abs(next - targetHorizontalScroll) < 0.002f)
+            {
+                levelScrollRect.horizontalNormalizedPosition = targetHorizontalScroll;
+                hasScrollTarget = false;
+            }
+        }
+
+        UpdateScrollArrowStates();
+    }
+
+    private void UpdateScrollArrowStates()
+    {
+        if (levelScrollRect == null)
+            return;
+
+        float pos = levelScrollRect.horizontalNormalizedPosition;
+        if (scrollLeftButton != null)
+            scrollLeftButton.interactable = pos > 0.01f;
+        if (scrollRightButton != null)
+            scrollRightButton.interactable = pos < 0.99f;
     }
 
     public void SelectLevel1() => RequestLevel(1);
@@ -100,6 +262,16 @@ public class MainMenuController : MonoBehaviour
         if (levelSelectPanel != null) levelSelectPanel.SetActive(true);
         if (howToPlayPanel != null) howToPlayPanel.SetActive(false);
         ClearStatus();
+
+        if (levelScrollRect != null)
+        {
+            Canvas.ForceUpdateCanvases();
+            levelScrollRect.StopMovement();
+            levelScrollRect.horizontalNormalizedPosition = 0f;
+            hasScrollTarget = false;
+            UpdateScrollArrowStates();
+        }
+
         SelectButton(level1Button != null ? level1Button : levelSelectBackButton);
     }
 
@@ -109,7 +281,11 @@ public class MainMenuController : MonoBehaviour
         if (levelSelectPanel != null) levelSelectPanel.SetActive(false);
         if (howToPlayPanel != null) howToPlayPanel.SetActive(true);
         ClearStatus();
-        SelectButton(howToPlayBackButton);
+
+        if (howToPlayControlsPage != null && howToPlayRulesPage != null)
+            SetHowToPlayPage(showRulesPage: false);
+        else
+            SelectButton(howToPlayBackButton);
     }
 
     public void ShowStatus(string message)

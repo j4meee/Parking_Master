@@ -3,7 +3,7 @@
         {
             "key": "play",
             "english": "PLAY",
-            "khmer": "ចាប់ផ្តើមលេង"
+            "khmer": "លេង"
         },
         {
             "key": "select_level",
@@ -78,12 +78,12 @@
         {
             "key": "victory",
             "english": "VICTORY",
-            "khmer": "អ្នកឈ្នះ"
+            "khmer": "ឈ្នះ"
         },
         {
             "key": "game_over",
             "english": "GAME OVER",
-            "khmer": "ចប់ការលេង"
+            "khmer": "ចាញ់"
         },
         {
             "key": "score",
@@ -98,7 +98,7 @@
         {
             "key": "time",
             "english": "TIME",
-            "khmer": "ពេលវេលា"
+            "khmer": "រយៈពេល"
         },
         {
             "key": "lives",
@@ -138,7 +138,7 @@
         {
             "key": "beginner_lot",
             "english": "BEGINNER LOT",
-            "khmer": "ទីចតសម្រាប់អ្នកដំបូង"
+            "khmer": "ទីចតសម្រាប់អ្នកលេងដំបូង"
         },
         {
             "key": "tight_alley",
@@ -248,7 +248,7 @@
         {
             "key": "retry",
             "english": "RETRY",
-            "khmer": "សាកម្ដងទៀត"
+            "khmer": "លេងម្ដងទៀត"
         },
         {
             "key": "level_complete",

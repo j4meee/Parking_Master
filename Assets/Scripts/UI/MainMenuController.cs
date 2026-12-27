@@ -53,6 +53,13 @@ public class MainMenuController : MonoBehaviour
     [Header("Feedback")]
     [SerializeField] private TMP_Text statusText;
 
+    [Header("UI Audio")]
+    [SerializeField] private AudioClip startLevelClip;
+    [SerializeField] private AudioClip buttonClickClip;
+    [SerializeField] private AudioClip backClip;
+    [SerializeField] private AudioClip scrollArrowClip;
+    [SerializeField, Range(0f, 1f)] private float sfxVolume = 0.85f;
+
     public event Action<int> OnLevelRequested;
     public event Action OnQuitRequested;
 
@@ -68,11 +75,11 @@ public class MainMenuController : MonoBehaviour
         WireButton(level1Button, SelectLevel1);
         WireButton(level2Button, SelectLevel2);
         WireButton(level3Button, SelectLevel3);
-        WireButton(levelSelectBackButton, ShowTitlePanel);
+        WireButton(levelSelectBackButton, HandleBackToTitleClicked);
         WireButton(howToPlayBackButton, HandleHowToPlayBackClicked);
-        WireButton(howToPlayMenuButton, ShowTitlePanel);
+        WireButton(howToPlayMenuButton, HandleBackToTitleClicked);
         WireButton(howToPlayNextButton, ShowHowToPlayRules);
-        WireButton(howToPlayRulesMenuButton, ShowTitlePanel);
+        WireButton(howToPlayRulesMenuButton, HandleBackToTitleClicked);
         WireButton(scrollLeftButton, ScrollLevelsLeft);
         WireButton(scrollRightButton, ScrollLevelsRight);
     }
@@ -92,11 +99,11 @@ public class MainMenuController : MonoBehaviour
         if (level1Button != null) level1Button.onClick.RemoveListener(SelectLevel1);
         if (level2Button != null) level2Button.onClick.RemoveListener(SelectLevel2);
         if (level3Button != null) level3Button.onClick.RemoveListener(SelectLevel3);
-        if (levelSelectBackButton != null) levelSelectBackButton.onClick.RemoveListener(ShowTitlePanel);
+        if (levelSelectBackButton != null) levelSelectBackButton.onClick.RemoveListener(HandleBackToTitleClicked);
         if (howToPlayBackButton != null) howToPlayBackButton.onClick.RemoveListener(HandleHowToPlayBackClicked);
-        if (howToPlayMenuButton != null) howToPlayMenuButton.onClick.RemoveListener(ShowTitlePanel);
+        if (howToPlayMenuButton != null) howToPlayMenuButton.onClick.RemoveListener(HandleBackToTitleClicked);
         if (howToPlayNextButton != null) howToPlayNextButton.onClick.RemoveListener(ShowHowToPlayRules);
-        if (howToPlayRulesMenuButton != null) howToPlayRulesMenuButton.onClick.RemoveListener(ShowTitlePanel);
+        if (howToPlayRulesMenuButton != null) howToPlayRulesMenuButton.onClick.RemoveListener(HandleBackToTitleClicked);
         if (scrollLeftButton != null) scrollLeftButton.onClick.RemoveListener(ScrollLevelsLeft);
         if (scrollRightButton != null) scrollRightButton.onClick.RemoveListener(ScrollLevelsRight);
     }
@@ -109,7 +116,7 @@ public class MainMenuController : MonoBehaviour
             if ((levelSelectPanel != null && levelSelectPanel.activeSelf) ||
                 (howToPlayPanel != null && howToPlayPanel.activeSelf))
             {
-                ShowTitlePanel();
+                HandleBackToTitleClicked();
             }
         }
 
@@ -127,12 +134,20 @@ public class MainMenuController : MonoBehaviour
 
     public void ShowHowToPlayControls()
     {
+        PlaySfx(backClip, 0.88f);
         SetHowToPlayPage(showRulesPage: false);
     }
 
     public void ShowHowToPlayRules()
     {
+        PlaySfx(buttonClickClip, 0.88f);
         SetHowToPlayPage(showRulesPage: true);
+    }
+
+    private void HandleBackToTitleClicked()
+    {
+        PlaySfx(backClip, 0.88f);
+        ShowTitlePanel();
     }
 
     private void HandleHowToPlayBackClicked()
@@ -143,7 +158,7 @@ public class MainMenuController : MonoBehaviour
             return;
         }
 
-        ShowTitlePanel();
+        HandleBackToTitleClicked();
     }
 
     private void SetHowToPlayPage(bool showRulesPage)
@@ -166,22 +181,29 @@ public class MainMenuController : MonoBehaviour
 
     public void ScrollLevelsLeft()
     {
-        NudgeHorizontalScroll(-scrollStep);
+        if (NudgeHorizontalScroll(-scrollStep))
+            PlaySfx(scrollArrowClip, 0.78f);
     }
 
     public void ScrollLevelsRight()
     {
-        NudgeHorizontalScroll(scrollStep);
+        if (NudgeHorizontalScroll(scrollStep))
+            PlaySfx(scrollArrowClip, 0.78f);
     }
 
-    private void NudgeHorizontalScroll(float delta)
+    private bool NudgeHorizontalScroll(float delta)
     {
         if (levelScrollRect == null)
-            return;
+            return false;
 
         float start = hasScrollTarget ? targetHorizontalScroll : levelScrollRect.horizontalNormalizedPosition;
-        targetHorizontalScroll = Mathf.Clamp01(start + delta);
+        float clamped = Mathf.Clamp01(start + delta);
+        if (Mathf.Abs(clamped - start) < 0.001f)
+            return false;
+
+        targetHorizontalScroll = clamped;
         hasScrollTarget = true;
+        return true;
     }
 
     private void UpdateLevelSelectScroll()
@@ -258,6 +280,7 @@ public class MainMenuController : MonoBehaviour
 
     public void OpenLevelSelect()
     {
+        PlaySfx(buttonClickClip, 0.88f);
         if (titlePanel != null) titlePanel.SetActive(false);
         if (levelSelectPanel != null) levelSelectPanel.SetActive(true);
         if (howToPlayPanel != null) howToPlayPanel.SetActive(false);
@@ -277,6 +300,7 @@ public class MainMenuController : MonoBehaviour
 
     public void OpenHowToPlay()
     {
+        PlaySfx(buttonClickClip, 0.88f);
         if (titlePanel != null) titlePanel.SetActive(false);
         if (levelSelectPanel != null) levelSelectPanel.SetActive(false);
         if (howToPlayPanel != null) howToPlayPanel.SetActive(true);
@@ -304,6 +328,8 @@ public class MainMenuController : MonoBehaviour
 
     private void RequestLevel(int levelNumber)
     {
+        PlaySfx(startLevelClip, 1f);
+
         if (OnLevelRequested != null)
         {
             OnLevelRequested.Invoke(levelNumber);
@@ -316,6 +342,8 @@ public class MainMenuController : MonoBehaviour
 
     private void HandleQuitClicked()
     {
+        PlaySfx(backClip, 0.88f);
+
         if (OnQuitRequested != null)
         {
             OnQuitRequested.Invoke();
@@ -327,6 +355,11 @@ public class MainMenuController : MonoBehaviour
 #else
         Application.Quit();
 #endif
+    }
+
+    private void PlaySfx(AudioClip clip, float scale)
+    {
+        UISoundPlayer.Play(clip, sfxVolume * scale);
     }
 
     private static void SelectButton(Button button)

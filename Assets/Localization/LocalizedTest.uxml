@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement style="flex-grow: 1; justify-content: center; background-color: rgb(24, 37, 56);">
+        <ui:Label name="EnglishLabel" text="PLAY" style="font-size: 40px; color: white; -unity-text-align: middle-center; white-space: normal;" />
+        <ui:Label name="KhmerLabel" style="display: none; font-size: 40px; color: white; -unity-text-align: middle-center; white-space: normal; -unity-font-definition: url('/Assets/Localization/Fonts/KhmerFont_UIToolkit.asset'); -unity-text-generator: advanced;" />
+    </ui:VisualElement>
+</ui:UXML>

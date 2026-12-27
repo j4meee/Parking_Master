@@ -1,0 +1,114 @@
+{
+    "translations": [
+        {
+            "key": "play",
+            "english": "PLAY",
+            "khmer": "ចាប់ផ្តើមលេង"
+        },
+        {
+            "key": "select_level",
+            "english": "SELECT LEVEL",
+            "khmer": "ជ្រើសរើសកម្រិត"
+        },
+        {
+            "key": "how_to_play",
+            "english": "HOW TO PLAY",
+            "khmer": "របៀបលេង"
+        },
+        {
+            "key": "settings",
+            "english": "SETTINGS",
+            "khmer": "ការកំណត់"
+        },
+        {
+            "key": "language",
+            "english": "LANGUAGE",
+            "khmer": "ភាសា"
+        },
+        {
+            "key": "quit",
+            "english": "QUIT",
+            "khmer": "ចាកចេញ"
+        },
+        {
+            "key": "back",
+            "english": "BACK",
+            "khmer": "ត្រឡប់ក្រោយ"
+        },
+        {
+            "key": "controls",
+            "english": "CONTROLS",
+            "khmer": "ការបញ្ជា"
+        },
+        {
+            "key": "game_rules",
+            "english": "GAME RULES",
+            "khmer": "ច្បាប់នៃការលេង"
+        },
+        {
+            "key": "parking_rules",
+            "english": "PARKING RULES",
+            "khmer": "ច្បាប់នៃការចតរថយន្ត"
+        },
+        {
+            "key": "pause",
+            "english": "PAUSE",
+            "khmer": "ផ្អាក"
+        },
+        {
+            "key": "resume",
+            "english": "RESUME",
+            "khmer": "បន្តលេង"
+        },
+        {
+            "key": "restart",
+            "english": "RESTART",
+            "khmer": "លេងម្ដងទៀត"
+        },
+        {
+            "key": "main_menu",
+            "english": "MAIN MENU",
+            "khmer": "ម៉ឺនុយដើម"
+        },
+        {
+            "key": "next_level",
+            "english": "NEXT LEVEL",
+            "khmer": "កម្រិតបន្ទាប់"
+        },
+        {
+            "key": "victory",
+            "english": "VICTORY",
+            "khmer": "អ្នកឈ្នះ"
+        },
+        {
+            "key": "game_over",
+            "english": "GAME OVER",
+            "khmer": "ចប់ការលេង"
+        },
+        {
+            "key": "score",
+            "english": "SCORE",
+            "khmer": "ពិន្ទុ"
+        },
+        {
+            "key": "best_score",
+            "english": "BEST SCORE",
+            "khmer": "ពិន្ទុខ្ពស់បំផុត"
+        },
+        {
+            "key": "time",
+            "english": "TIME",
+            "khmer": "ពេលវេលា"
+        },
+        {
+            "key": "lives",
+            "english": "LIVES",
+            "khmer": "ចំនួនជីវិត"
+        },
+        {
+            "key": "sound",
+            "english": "SOUND",
+            "khmer": "សំឡេង"
+        }
+    ]
+}

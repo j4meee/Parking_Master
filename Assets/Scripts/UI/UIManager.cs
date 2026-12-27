@@ -63,6 +63,20 @@ public class UIManager : MonoBehaviour
     [SerializeField, Min(1)] private int defaultLives = 3;
     [SerializeField] private string defaultStatusMessage = "PARK IN THE GREEN BAY";
 
+    [Header("UI & Gameplay Audio")]
+    [SerializeField] private AudioClip pauseClip;
+    [SerializeField] private AudioClip resumeClip;
+    [SerializeField] private AudioClip parkingHoldClip;
+    [SerializeField] private AudioClip damageClip;
+    [SerializeField] private AudioClip countdownTickClip;
+    [SerializeField] private AudioClip winClip;
+    [SerializeField] private AudioClip finalWinClip;
+    [SerializeField] private AudioClip loseClip;
+    [SerializeField] private AudioClip nextLevelButtonClip;
+    [SerializeField] private AudioClip retryButtonClip;
+    [SerializeField] private AudioClip mainMenuButtonClip;
+    [SerializeField, Range(0f, 1f)] private float sfxVolume = 0.85f;
+
     public event Action OnRetryRequested;
     public event Action OnNextLevelRequested;
     public event Action OnMainMenuRequested;
@@ -85,6 +99,8 @@ public class UIManager : MonoBehaviour
     private float lastTimerSeconds;
     private int lastLives;
     private int lastMaxLives = 3;
+    private int lastCountdownSecond = 6;
+    private bool wasHoldingInBay;
 
     private void Awake()
     {
@@ -229,8 +245,26 @@ public class UIManager : MonoBehaviour
 
     public void UpdateTimer(float remainingSeconds)
     {
+        bool wasInitialized = hasExternalTimerUpdate;
         hasExternalTimerUpdate = true;
         ApplyTimerValue(remainingSeconds);
+
+        if (!wasInitialized || IsOverlayOpen)
+            return;
+
+        if (lastTimerSeconds > 5f)
+        {
+            lastCountdownSecond = 6;
+        }
+        else if (lastTimerSeconds > 0f)
+        {
+            int currentSecond = Mathf.CeilToInt(lastTimerSeconds);
+            if (currentSecond < lastCountdownSecond)
+            {
+                lastCountdownSecond = currentSecond;
+                PlaySfx(countdownTickClip, 0.82f);
+            }
+        }
     }
 
     private void ApplyTimerValue(float remainingSeconds)
@@ -252,8 +286,14 @@ public class UIManager : MonoBehaviour
 
     public void UpdateLives(int currentLives, int maxLives = 3)
     {
+        bool hadPreviousLives = hasExternalLivesUpdate;
+        int previousLives = lastLives;
         hasExternalLivesUpdate = true;
         ApplyLivesValue(currentLives, maxLives);
+
+        // Play damage SFX on non-fatal hits (the final hit triggers Lose SFX immediately).
+        if (hadPreviousLives && lastLives < previousLives && lastLives > 0)
+            PlaySfx(damageClip, 1f);
     }
 
     private void ApplyLivesValue(int currentLives, int maxLives)
@@ -290,6 +330,15 @@ public class UIManager : MonoBehaviour
         if (parkingPercentText != null)
             parkingPercentText.text = $"{Mathf.RoundToInt(t * 100f)}%";
 
+        bool isHoldingNow = t > 0.0001f ||
+            (!string.IsNullOrEmpty(statusMessage) &&
+             statusMessage.IndexOf("HOLD", StringComparison.OrdinalIgnoreCase) >= 0);
+
+        if (isHoldingNow && !wasHoldingInBay && t < 0.995f && !IsOverlayOpen)
+            PlaySfx(parkingHoldClip, 0.85f);
+
+        wasHoldingInBay = isHoldingNow;
+
         if (!string.IsNullOrEmpty(statusMessage) && statusText != null)
         {
             externalStatusOverride = true;
@@ -305,9 +354,10 @@ public class UIManager : MonoBehaviour
         if (resultPanel == null)
             return;
 
-        HidePauseMenu();
+        HidePauseMenuInternal(playSound: false);
         IsResultPanelOpen = true;
         resultPanel.SetActive(true);
+        PlaySfx(showNextLevel ? winClip : (finalWinClip != null ? finalWinClip : winClip), 1f);
 
         if (resultAccentBar != null)
             resultAccentBar.color = ParkingPalette.UiAccentSuccess;
@@ -348,9 +398,10 @@ public class UIManager : MonoBehaviour
         if (resultPanel == null)
             return;
 
-        HidePauseMenu();
+        HidePauseMenuInternal(playSound: false);
         IsResultPanelOpen = true;
         resultPanel.SetActive(true);
+        PlaySfx(loseClip, 1f);
 
         if (resultAccentBar != null)
             resultAccentBar.color = ParkingPalette.UiAccentDanger;
@@ -391,28 +442,41 @@ public class UIManager : MonoBehaviour
         if (IsResultPanelOpen)
             return;
 
+        bool wasPaused = IsPaused;
         IsPaused = true;
         if (pausePanel != null)
             pausePanel.SetActive(true);
+        if (!wasPaused)
+            PlaySfx(pauseClip, 0.85f);
         SelectButton(resumeButton);
     }
 
     public void HidePauseMenu()
     {
+        HidePauseMenuInternal(playSound: true);
+    }
+
+    private void HidePauseMenuInternal(bool playSound)
+    {
+        bool wasPaused = IsPaused;
         IsPaused = false;
         if (pausePanel != null)
             pausePanel.SetActive(false);
+        if (playSound && wasPaused)
+            PlaySfx(resumeClip, 0.85f);
     }
 
     public void ResetHUD()
     {
-        HidePauseMenu();
+        HidePauseMenuInternal(playSound: false);
         HideResultPanel();
 
         hasExternalTimerUpdate = false;
         hasExternalLivesUpdate = false;
         externalStatusOverride = false;
         wasVehicleInsideBay = false;
+        wasHoldingInBay = false;
+        lastCountdownSecond = 6;
 
         ApplyTimerValue(defaultTimerSeconds);
         ApplyLivesValue(defaultLives, defaultLives);
@@ -451,9 +515,29 @@ public class UIManager : MonoBehaviour
     }
 
     private void HandleResumeClicked() => OnResumeRequested?.Invoke();
-    private void HandleRetryClicked() => OnRetryRequested?.Invoke();
-    private void HandleNextLevelClicked() => OnNextLevelRequested?.Invoke();
-    private void HandleMainMenuClicked() => OnMainMenuRequested?.Invoke();
+
+    private void HandleRetryClicked()
+    {
+        PlaySfx(retryButtonClip, 0.88f);
+        OnRetryRequested?.Invoke();
+    }
+
+    private void HandleNextLevelClicked()
+    {
+        PlaySfx(nextLevelButtonClip, 1f);
+        OnNextLevelRequested?.Invoke();
+    }
+
+    private void HandleMainMenuClicked()
+    {
+        PlaySfx(mainMenuButtonClip, 0.88f);
+        OnMainMenuRequested?.Invoke();
+    }
+
+    private void PlaySfx(AudioClip clip, float scale)
+    {
+        UISoundPlayer.Play(clip, sfxVolume * scale);
+    }
 
     private static string FormatTime(float seconds)
     {

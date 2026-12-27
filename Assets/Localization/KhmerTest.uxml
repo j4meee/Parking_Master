@@ -1,0 +1,4 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Label text="ចាប់ផ្តើមលេង" style="-unity-font-definition: initial; font-size: 40px; color: rgb(255, 250, 250);"/>
+    <ui:Label text="ចាប់ផ្តើមលេង" style="font-size: 40px; color: rgb(255, 250, 250); -unity-font-definition: url(&quot;project://database/Assets/Localization/Fonts/KhmerFont_UIToolkit.asset?fileID=11400000&amp;guid=d0f45aaf4646e5640a3b205294d5897d&amp;type=2#KhmerFont_UIToolkit&quot;); -unity-text-generator: advanced;"/>
+</ui:UXML>

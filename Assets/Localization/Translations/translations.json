@@ -1,0 +1,294 @@
+{
+    "translations": [
+        {
+            "key": "play",
+            "english": "PLAY",
+            "khmer": "ចាប់ផ្តើមលេង"
+        },
+        {
+            "key": "select_level",
+            "english": "SELECT LEVEL",
+            "khmer": "ជ្រើសរើសកម្រិត"
+        },
+        {
+            "key": "how_to_play",
+            "english": "HOW TO PLAY",
+            "khmer": "របៀបលេង"
+        },
+        {
+            "key": "settings",
+            "english": "SETTINGS",
+            "khmer": "ការកំណត់"
+        },
+        {
+            "key": "language",
+            "english": "LANGUAGE",
+            "khmer": "ភាសា"
+        },
+        {
+            "key": "quit",
+            "english": "QUIT",
+            "khmer": "ចាកចេញ"
+        },
+        {
+            "key": "back",
+            "english": "BACK",
+            "khmer": "ត្រឡប់ក្រោយ"
+        },
+        {
+            "key": "controls",
+            "english": "CONTROLS",
+            "khmer": "ការបញ្ជា"
+        },
+        {
+            "key": "game_rules",
+            "english": "GAME RULES",
+            "khmer": "ច្បាប់នៃការលេង"
+        },
+        {
+            "key": "parking_rules",
+            "english": "PARKING RULES",
+            "khmer": "ច្បាប់នៃការចតរថយន្ត"
+        },
+        {
+            "key": "pause",
+            "english": "PAUSE",
+            "khmer": "ផ្អាក"
+        },
+        {
+            "key": "resume",
+            "english": "RESUME",
+            "khmer": "បន្តលេង"
+        },
+        {
+            "key": "restart",
+            "english": "RESTART",
+            "khmer": "លេងម្ដងទៀត"
+        },
+        {
+            "key": "main_menu",
+            "english": "MAIN MENU",
+            "khmer": "ម៉ឺនុយដើម"
+        },
+        {
+            "key": "next_level",
+            "english": "NEXT LEVEL",
+            "khmer": "កម្រិតបន្ទាប់"
+        },
+        {
+            "key": "victory",
+            "english": "VICTORY",
+            "khmer": "អ្នកឈ្នះ"
+        },
+        {
+            "key": "game_over",
+            "english": "GAME OVER",
+            "khmer": "ចប់ការលេង"
+        },
+        {
+            "key": "score",
+            "english": "SCORE",
+            "khmer": "ពិន្ទុ"
+        },
+        {
+            "key": "best_score",
+            "english": "BEST SCORE",
+            "khmer": "ពិន្ទុខ្ពស់បំផុត"
+        },
+        {
+            "key": "time",
+            "english": "TIME",
+            "khmer": "ពេលវេលា"
+        },
+        {
+            "key": "lives",
+            "english": "LIVES",
+            "khmer": "ចំនួនជីវិត"
+        },
+        {
+            "key": "sound",
+            "english": "SOUND",
+            "khmer": "សំឡេង"
+        },
+        {
+            "key": "next",
+            "english": "NEXT",
+            "khmer": "បន្ទាប់"
+        },
+        {
+            "key": "subtitle",
+            "english": "3D PRECISION PARKING CHALLENGE",
+            "khmer": "ការប្រកួតចតរថយន្តឱ្យបានត្រឹមត្រូវ"
+        },
+        {
+            "key": "level_1",
+            "english": "LEVEL 01",
+            "khmer": "កម្រិត ០១"
+        },
+        {
+            "key": "level_2",
+            "english": "LEVEL 02",
+            "khmer": "កម្រិត ០២"
+        },
+        {
+            "key": "level_3",
+            "english": "LEVEL 03",
+            "khmer": "កម្រិត ០៣"
+        },
+        {
+            "key": "beginner_lot",
+            "english": "BEGINNER LOT",
+            "khmer": "ទីចតសម្រាប់អ្នកដំបូង"
+        },
+        {
+            "key": "tight_alley",
+            "english": "TIGHT ALLEY",
+            "khmer": "ផ្លូវតូចចង្អៀត"
+        },
+        {
+            "key": "gauntlet",
+            "english": "THE GAUNTLET",
+            "khmer": "វិញ្ញាសាដ៏លំបាក"
+        },
+        {
+            "key": "easy_60",
+            "english": "EASY  |  60s",
+            "khmer": "ងាយ  |  ៦០ វិ."
+        },
+        {
+            "key": "medium_45",
+            "english": "MEDIUM  |  45s",
+            "khmer": "មធ្យម  |  ៤៥ វិ."
+        },
+        {
+            "key": "hard_40",
+            "english": "HARD  |  40s",
+            "khmer": "ពិបាក  |  ៤០ វិ."
+        },
+        {
+            "key": "controls_body",
+            "english": "W A S D   -   Drive & Steer\n\nSPACE   -   Brake\n\nMOUSE   -   Orbit Camera\n\nESC   -   Pause Game",
+            "khmer": "W A S D   —   បើកបរ និងបត់ឆ្វេងស្តាំ\n\nSPACE   —   ជាន់ហ្វ្រាំង\n\nMOUSE   —   បង្វិលកាមេរ៉ា\n\nESC   —   ផ្អាកការលេង"
+        },
+        {
+            "key": "rules_body",
+            "english": "1. Fit all 4 car corners inside bay\n\n2. Align within 15 degrees. Reverse in Level 2\n\n3. Stop completely & hold 2 sec\n\n4. Protect 3 lives & beat timer",
+            "khmer": "១. ដាក់ជ្រុងទាំង ៤ នៃរថយន្តក្នុងប្រអប់ចត។\n\n២. ចតឱ្យលម្អៀងមិនលើស ១៥ ដឺក្រេ។ នៅកម្រិត ២ ត្រូវថយក្រោយចូលចត។\n\n៣. ឈប់ឱ្យស្ងៀមរយៈពេល ២ វិនាទី។\n\n៤. រក្សាជីវិតទាំង ៣ និងចតឱ្យទាន់ពេល។"
+        },
+        {
+            "key": "forward_parking",
+            "english": "FORWARD PARKING",
+            "khmer": "ចតទៅមុខ"
+        },
+        {
+            "key": "reverse_parking",
+            "english": "REVERSE PARKING",
+            "khmer": "ចតថយក្រោយ"
+        },
+        {
+            "key": "parallel_parking",
+            "english": "PARALLEL PARKING",
+            "khmer": "ចតស្របចិញ្ចើមផ្លូវ"
+        },
+        {
+            "key": "beginner",
+            "english": "BEGINNER",
+            "khmer": "កម្រិតដំបូង"
+        },
+        {
+            "key": "green_bay",
+            "english": "PARK IN THE GREEN BAY",
+            "khmer": "ចតក្នុងប្រអប់ពណ៌បៃតង"
+        },
+        {
+            "key": "green_bay_initial",
+            "english": "P IN THE GREEN BAY",
+            "khmer": "ចតក្នុងប្រអប់ពណ៌បៃតង"
+        },
+        {
+            "key": "reverse_bay",
+            "english": "REVERSE INTO THE GREEN BAY",
+            "khmer": "ថយក្រោយចូលប្រអប់ពណ៌បៃតង"
+        },
+        {
+            "key": "inside_bay",
+            "english": "INSIDE BAY - ALIGN & STOP",
+            "khmer": "ចូលប្រអប់ហើយ សូមតម្រង់រថយន្ត និងឈប់"
+        },
+        {
+            "key": "hold",
+            "english": "HOLD POSITION",
+            "khmer": "រក្សារថយន្តឱ្យនៅស្ងៀម"
+        },
+        {
+            "key": "parked",
+            "english": "PARKING SUCCESSFUL!",
+            "khmer": "ចតបានជោគជ័យ!"
+        },
+        {
+            "key": "confirming",
+            "english": "CONFIRMING PARKING",
+            "khmer": "កំពុងផ្ទៀងផ្ទាត់ការចត"
+        },
+        {
+            "key": "align",
+            "english": "ALIGN AND STOP",
+            "khmer": "តម្រង់រថយន្ត និងឈប់"
+        },
+        {
+            "key": "speed_unit",
+            "english": "KM/H",
+            "khmer": "គម/ម៉"
+        },
+        {
+            "key": "paused",
+            "english": "PAUSED",
+            "khmer": "បានផ្អាក"
+        },
+        {
+            "key": "retry",
+            "english": "RETRY",
+            "khmer": "សាកម្ដងទៀត"
+        },
+        {
+            "key": "level_complete",
+            "english": "LEVEL COMPLETE",
+            "khmer": "បានបញ្ចប់កម្រិត"
+        },
+        {
+            "key": "final_win",
+            "english": "CONGRATULATIONS!\n<size=18>YOU COMPLETED PARKING MASTER</size>",
+            "khmer": "អបអរសាទរ!\nអ្នកបានបញ្ចប់គ្រប់កម្រិត"
+        },
+        {
+            "key": "timeout",
+            "english": "TIME'S UP!",
+            "khmer": "អស់ពេលហើយ!"
+        },
+        {
+            "key": "no_lives",
+            "english": "NO LIVES LEFT!",
+            "khmer": "អស់ជីវិតហើយ!"
+        },
+        {
+            "key": "out_of_lives",
+            "english": "OUT OF LIVES",
+            "khmer": "អស់ជីវិតហើយ!"
+        },
+        {
+            "key": "win_tip",
+            "english": "Great job! All four corners aligned inside the bay.",
+            "khmer": "ល្អណាស់! ជ្រុងទាំងបួននៃរថយន្តស្ថិតក្នុងប្រអប់ចត។"
+        },
+        {
+            "key": "final_tip",
+            "english": "You mastered every parking challenge! Replay anytime to beat your score.",
+            "khmer": "អ្នកបានឆ្លងកាត់គ្រប់វិញ្ញាសា! លេងម្ដងទៀតដើម្បីបំបែកកំណត់ត្រារបស់អ្នក។"
+        },
+        {
+            "key": "lose_tip",
+            "english": "Slow down before turning and check your mirrors.",
+            "khmer": "បន្ថយល្បឿនមុនពេលបត់ និងមើលកញ្ចក់ក្រោយ។"
+        }
+    ]
+}

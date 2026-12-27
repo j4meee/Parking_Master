@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="/Assets/Localization/LanguageTest.uss" />
+    <ui:VisualElement class="screen">
+        <ui:VisualElement class="menu">
+            <ui:VisualElement class="switcher">
+                <ui:Button name="EnglishButton" text="English" class="choice" />
+                <ui:Button name="KhmerButton" text="ភាសាខ្មែរ" class="choice khmer" />
+            </ui:VisualElement>
+            <ui:Label text="PARKING MASTER" class="title" />
+            <ui:Label name="play" text="PLAY" class="localized" />
+            <ui:Label name="select_level" text="SELECT LEVEL" class="localized" />
+            <ui:Label name="how_to_play" text="HOW TO PLAY" class="localized" />
+            <ui:Label name="settings" text="SETTINGS" class="localized" />
+            <ui:Label name="quit" text="QUIT" class="localized" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -4,15 +4,24 @@ Parking Master is a single-player 3D driving game built with Unity 6.3 for the Y
 
 Drive into the green bay, line up the car and hold it still for **one second**. Start with forward parking, reverse between parked cars, then parallel park beside the kerb before time runs out.
 
-[Rules](#rules) · [Controls](#controls) · [Setup](#setup) · [Play a downloaded build](#play-a-downloaded-build) · [Team](#team-members-and-contributions)
+[Rules](#rules) · [Controls](#controls) · [Setup](#setup) · [Download](#playable-build-download) · [Team](#team-members-and-contributions)
 
 ## Gameplay video
 
-[Watch the Parking Master gameplay video](https://youtu.be/QTZq5-RfquM)
+[Watch the Parking Master demo on YouTube (4:12)](https://youtu.be/QTZq5-RfquM)
 
 ## Playable build download
 
-[Open the build folder on Google Drive](https://drive.google.com/drive/folders/1VxMt69w7N3tR6tAvaRr7r5k96X5sadaA?usp=sharing) and follow the [instructions for your platform](#play-a-downloaded-build).
+[Open the build folder on Google Drive](https://drive.google.com/drive/folders/1VxMt69w7N3tR6tAvaRr7r5k96X5sadaA?usp=sharing) and select the ZIP for your platform.
+
+## Play a downloaded build
+
+You can play without installing Unity. We tested the Windows build on a fresh extraction. The macOS build has not been playtested on a Mac.
+
+- **Windows 64-bit**. Right-click `ParkingMaster-Windows.zip` and choose **Extract All**. Run `ParkingMaster.exe` from the extracted folder. Keep `UnityPlayer.dll`, `ParkingMaster_Data` and the other runtime files alongside the executable.
+- **macOS 12 or later (Intel or Apple Silicon)**. Double-click `ParkingMaster-macOS.zip` in Finder to extract it, then open `ParkingMaster.app`.
+
+Choose **How to Play** to review the controls and parking rules or **Play** to begin.
 
 ## Inspiration and credits
 
@@ -149,15 +158,6 @@ To edit a translation, keep its key unchanged and save the JSON as UTF-8. Some g
 3. Choose **Build** and select an empty output folder outside `Assets`.
 4. On the target platform, launch the game and check the main menu, all three levels and the credits.
 5. For Windows, zip the executable, its `_Data` folder and all accompanying runtime files together. For macOS, zip the entire `.app` bundle with its executable permissions intact.
-
-## Play a downloaded build
-
-Download the ZIP for your platform from the [build folder](#playable-build-download). You can play without installing Unity.
-
-- **Windows 64-bit**. Right-click `ParkingMaster-Windows.zip` and choose **Extract All**. Run `ParkingMaster.exe` from the extracted folder. Keep `UnityPlayer.dll`, `ParkingMaster_Data` and the other runtime files alongside the executable.
-- **macOS 12 or later (Intel or Apple Silicon)**. Double-click `ParkingMaster-macOS.zip` in Finder to extract it, then open `ParkingMaster.app`.
-
-Choose **How to Play** to review the controls and parking rules or **Play** to begin.
 
 ## Team members and contributions
 
